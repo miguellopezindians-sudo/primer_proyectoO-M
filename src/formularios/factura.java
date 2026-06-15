@@ -7,12 +7,22 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.util.JRLoader;
+import net.sf.jasperreports.view.JasperViewer;
 import primer_proyectoo.m.conectar;
+import primer_proyectoo.m.lista_articulo;
 
 
 public class factura extends javax.swing.JFrame {
@@ -28,6 +38,42 @@ public class factura extends javax.swing.JFrame {
       buscar_articulo.getText();
       subir_num_factura();
     }
+    void imprimir() {
+    DecimalFormat formateador = new DecimalFormat("#,###,###,###.##");
+    ArrayList lista = new ArrayList();
+
+    for (int i = 0; i < tabla2.getRowCount(); i++) {
+        lista_articulo mortizar = new lista_articulo(tabla2.getValueAt(i, 2)+"",tabla2.getValueAt(i, 1)+"", 
+                tabla2.getValueAt(i, 4)+"",tabla2.getValueAt(i, 5)+"",tabla2.getValueAt(i, 6)+"");
+                lista.add(mortizar);
+    }
+
+    JasperReport jr = null;
+    try {
+        jr = (JasperReport) JRLoader.loadObjectFromFile("src/reporte/imprimir_factura.jasper");
+
+        HashMap parametro = new HashMap();
+        parametro.put("empresa", "EMPRESA DE PROGRAMACION");
+        
+        parametro.put("num_factura", "000099");
+        parametro.put("sub_total", reorden1.getText());
+        parametro.put("itbis", reorden2.getText());
+        parametro.put("total", total_factura.getText());
+       
+
+        JasperPrint jp = JasperFillManager.fillReport(jr, parametro, new JRBeanCollectionDataSource(lista));
+
+        JasperViewer jv = new JasperViewer(jp, false);
+        jv.setVisible(true);
+
+    } catch (JRException ex) {
+        ex.printStackTrace();
+        JOptionPane.showMessageDialog(null, "ERROR\n" + ex.getMessage());
+    }
+}
+    
+    
+    
     void subir_num_factura(){
     
 
@@ -339,6 +385,7 @@ void guardar(){
         Limpiar1 = new javax.swing.JButton();
         codigo1 = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
+        jButton4 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -386,7 +433,7 @@ void guardar(){
 
         jLabel4.setText("PRECIO DE COMPRA");
 
-        jLabel5.setText("PRECIO");
+        jLabel5.setText("PRECIO U");
 
         Modificar.setText("MODIFICAR");
         Modificar.addActionListener(new java.awt.event.ActionListener() {
@@ -452,15 +499,7 @@ void guardar(){
             new String [] {
                 "CODIGO", "DESCRIPCION", "CANTIDAD", "PRECIO_COMPRA", "PRECIO_UNIDAD", "ITBIS", "IMPORTE"
             }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                true, true, true, false, true, true, true
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
+        ));
         tabla2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tabla2MouseClicked(evt);
@@ -478,10 +517,6 @@ void guardar(){
             tabla2.getColumnModel().getColumn(3).setMaxWidth(80);
             tabla2.getColumnModel().getColumn(4).setMinWidth(80);
             tabla2.getColumnModel().getColumn(4).setMaxWidth(80);
-            tabla2.getColumnModel().getColumn(5).setMinWidth(80);
-            tabla2.getColumnModel().getColumn(5).setMaxWidth(80);
-            tabla2.getColumnModel().getColumn(6).setMinWidth(80);
-            tabla2.getColumnModel().getColumn(6).setMaxWidth(80);
         }
 
         Limpiar1.setText("ACTUALIZAR INVENTARIO");
@@ -498,6 +533,13 @@ void guardar(){
         });
 
         jLabel11.setText("#FACTURA");
+
+        jButton4.setText("IMPRIMIR");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -526,19 +568,23 @@ void guardar(){
                 .addGap(213, 213, 213))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(jLabel8)
-                            .addGap(90, 90, 90)
-                            .addComponent(reorden1, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(jLabel9)
-                            .addGap(77, 77, 77)
-                            .addComponent(reorden2, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(jLabel10)
-                            .addGap(52, 52, 52)
-                            .addComponent(total_factura, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jButton4)
+                        .addGap(104, 104, 104)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel8)
+                                .addGap(90, 90, 90)
+                                .addComponent(reorden1, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel9)
+                                .addGap(77, 77, 77)
+                                .addComponent(reorden2, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel10)
+                                .addGap(52, 52, 52)
+                                .addComponent(total_factura, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(layout.createSequentialGroup()
                             .addGap(21, 21, 21)
@@ -651,7 +697,8 @@ void guardar(){
                     .addGroup(layout.createSequentialGroup()
                         .addGap(20, 20, 20)
                         .addComponent(jLabel9))
-                    .addComponent(reorden2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(reorden2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton4))
                 .addGap(7, 7, 7)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -898,6 +945,10 @@ factura window=new factura();
         // TODO add your handling code here:
     }//GEN-LAST:event_codigo1ActionPerformed
 
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+imprimir();        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton4ActionPerformed
+
     
     public static void main(String args[]) {
        
@@ -921,6 +972,7 @@ factura window=new factura();
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
