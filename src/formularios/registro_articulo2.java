@@ -1,6 +1,6 @@
 
 package formularios;
-
+//aqui se colocan las librerias.
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -14,38 +14,54 @@ import primer_proyectoo.m.conectar;
 
 
 public class registro_articulo2 extends javax.swing.JFrame {
-
+//variables publicas.
     
     public registro_articulo2() {
+         //inicia.
         initComponents();
         cargar_datos();
         buscar.requestFocus();
     }
+    public registro_articulo2(factura f) {
+    initComponents();
+    cargar_datos();
+    buscar.requestFocus();
+    factura_padre = f;
+}
+    // las funciones.
+    void nuevo(){
+        codigo.setText("");
+        descripcion.setText("");
+        cantidad.setText("");
+        precio_compra.setText("");
+        precio_venta.setText("");
+        reorden.setText("");
+        codigo.requestFocus(); 
+    }
     void filtrar(String valor){
-DefaultTableModel modelo2 = (DefaultTableModel)t_datos2.getModel();
-modelo2.getDataVector().clear();
+    DefaultTableModel modelo2 = (DefaultTableModel)t_datos2.getModel();
+    modelo2.setRowCount(0);
 
-String[] registros = new String[8];
-String sql = "SELECT codigo,descripcion,cantidad,precio_compra,precio_venta,reorden FROM articulo where CONCAT(codigo,'',descripcion) LIKE '%"+valor+"%'";
+    String[] registros = new String[6];
+    String sql = "SELECT codigo,descripcion,cantidad,precio_compra,precio_venta,reorden FROM articulo WHERE UPPER(codigo) LIKE UPPER('%"+valor+"%') OR UPPER(descripcion) LIKE UPPER('%"+valor+"%')";
 
-try {
-    Statement st = cn.createStatement();
-    ResultSet rs = st.executeQuery(sql);
+    try {
+        Statement st = cn.createStatement();
+        ResultSet rs = st.executeQuery(sql);
 
-    while(rs.next()){
-        registros[0] = rs.getString("codigo");
-        registros[1] = rs.getString("descripcion");
-        registros[2] = rs.getString("cantidad");
-        registros[3] = rs.getString("precio_compra");
-        registros[4] = rs.getString("precio_venta");
-        registros[5] = rs.getString("reorden");
-        modelo2.addRow(registros);
-    }
-    t_datos2.setModel(modelo2);
-} catch (SQLException ex) {
-    JOptionPane.showMessageDialog(null,ex);
-}        
-    }
+        while(rs.next()){
+            registros[0] = rs.getString("codigo");
+            registros[1] = rs.getString("descripcion");
+            registros[2] = rs.getString("cantidad");
+            registros[3] = rs.getString("precio_compra");
+            registros[4] = rs.getString("precio_venta");
+            registros[5] = rs.getString("reorden");
+            modelo2.addRow(registros);
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null,ex);
+    }        
+}
     void cargar_datos(){
 DefaultTableModel modelo2 = (DefaultTableModel)t_datos2.getModel();
 modelo2.getDataVector().clear();
@@ -228,7 +244,12 @@ void guardar(){
             }
         });
 
-        jButton2.setText("NUEVO");
+        jButton2.setText("LIMPIAR");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jButton3.setText("SALIR");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
@@ -586,6 +607,7 @@ JOptionPane.showMessageDialog(null,"DATOS ELIMINADOS");
     }//GEN-LAST:event_buscarActionPerformed
 
     private void t_datos2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_t_datos2MouseClicked
+                                     
 String codigo_art = "";
 int fila = t_datos2.getSelectedRow();
 if (fila >= 0) {
@@ -595,9 +617,12 @@ if (fila >= 0) {
     precio_compra.setText(t_datos2.getValueAt(fila, 3).toString());
     precio_venta.setText(t_datos2.getValueAt(fila, 4).toString());
     reorden.setText(t_datos2.getValueAt(fila, 5).toString());
-    factura.buscar_articulo.setText(codigo.getText());
-    this.dispose();
+    if (factura_padre != null) {
+        factura_padre.buscar_articulo.setText(codigo.getText());
+        this.dispose();
+    }
 }
+
     }//GEN-LAST:event_t_datos2MouseClicked
 
     private void buscarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_buscarKeyReleased
@@ -607,6 +632,10 @@ filtrar(buscar.getText());        // TODO add your handling code here:
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
 buscar.requestFocus();        // TODO add your handling code here:
     }//GEN-LAST:event_formWindowActivated
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+nuevo();        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
    
     public static void main(String args[]) {
@@ -642,7 +671,8 @@ buscar.requestFocus();        // TODO add your handling code here:
     private javax.swing.JTextField reorden;
     private javax.swing.JTable t_datos2;
     // End of variables declaration//GEN-END:variables
-conectar cc= new conectar();
+factura factura_padre = null;
+    conectar cc= new conectar();
     Connection cn = cc.conexion();
 
 }

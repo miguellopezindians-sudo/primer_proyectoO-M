@@ -37,6 +37,7 @@ public class factura extends javax.swing.JFrame {
       //  cargar_datos();
       buscar_articulo.getText();
       subir_num_factura();
+      factura_contado.setSelected(true);
     }
     void imprimir() {
     DecimalFormat formateador = new DecimalFormat("#,###,###,###.##");
@@ -56,9 +57,9 @@ public class factura extends javax.swing.JFrame {
         parametro.put("empresa", "EMPRESA DE PROGRAMACION");
         
         parametro.put("num_factura", "000099");
-        parametro.put("sub_total", reorden1.getText());
-        parametro.put("itbis", reorden2.getText());
-        parametro.put("total", total_factura.getText());
+        parametro.put("sub_total", sub_total.getText());
+        parametro.put("itbis", total_itbis.getText());
+        parametro.put("total", total_general.getText());
        
 
         JasperPrint jp = JasperFillManager.fillReport(jr, parametro, new JRBeanCollectionDataSource(lista));
@@ -98,52 +99,44 @@ try {
 }
     }
       void grabar_factura(){
-        
-        String codigo_art="", cantidad_art="";
-    
-    
     try {
-        String sql225 = "";
-        sql225 = "INSERT INTO factura(id_factura,fecha_fac,id_usuario,id_cliente,tipo_factura,tipo_pago,sub_total,itbis,total) VALUES('"+id_factura.getText()+"',now(),"
-                + "'001','002','AL CONTADO','EFECTIVO','"+reorden1.getText()+"','"+reorden2.getText()+"','"+total_factura.getText()+"')";
-                               
-        PreparedStatement hola = cn.prepareStatement(sql225);
+        String sql225 = "INSERT INTO factura(id_factura, fecha_fac, id_usuario, id_cliente, " +
+                "tipo_factura, tipo_pago, sub_total, itbis, total) " +
+                "VALUES('" + id_factura.getText() + "', now(), '001', '002', " +
+                "'AL CONTADO', 'EFECTIVO', '" + sub_total23 + "', " +
+                "'" + total_itbis2 + "', '" + total_general2 + "')";
 
-        int n;
-        n = hola.executeUpdate();
+        PreparedStatement hola = cn.prepareStatement(sql225);
+        int n = hola.executeUpdate();
         if (n > 0) {
-            
+            //JOptionPane.showMessageDialog(null, "FACTURA GRABADA");
         }
-    
-    }catch(SQLException ex){
-        JOptionPane.showMessageDialog(null,ex);
-    }   
-           
-        
+
+    } catch(SQLException ex){
+        JOptionPane.showMessageDialog(null, ex);
     }
+}
     void grabar_detalle(){
-        
-        String codigo_art="", cantidad_art="";
-        for (int i = 0; i < tabla2.getRowCount(); i++) {
-    
-    try {
-        String sql225 = "";
-        sql225 = "INSERT INTO detalle_factura(id_factura,id_articulo,des_articulo,cant,precio,itbis,importe2) VALUES('00001','"+tabla2.getValueAt(i, 0).toString()+"','"+tabla2.getValueAt(i, 1).toString()+"','"+tabla2.getValueAt(i, 2).toString()+"','"+tabla2.getValueAt(i, 4).toString()+"','"+tabla2.getValueAt(i, 5).toString()+"'"
-                + ",'"+tabla2.getValueAt(i, 6).toString()+"')";
-        PreparedStatement hola = cn.prepareStatement(sql225);
+    for (int i = 0; i < tabla2.getRowCount(); i++) {
+        try {
+            String sql225 = "INSERT INTO detalle_factura(id_factura, id_articulo, des_articulo, " +
+                    "cant, precio, itbis, importe2) VALUES(" +
+                    "'" + id_factura.getText() + "', " +           // ✅ ID real
+                    "'" + tabla2.getValueAt(i, 0).toString() + "', " +
+                    "'" + tabla2.getValueAt(i, 1).toString() + "', " +
+                    "'" + tabla2.getValueAt(i, 2).toString() + "', " +
+                    "'" + tabla2.getValueAt(i, 4).toString() + "', " +
+                    "'" + tabla2.getValueAt(i, 5).toString() + "', " +
+                    "'" + tabla2.getValueAt(i, 6).toString() + "')";
 
-        int n;
-        n = hola.executeUpdate();
-        if (n > 0) {
-            
+            PreparedStatement hola = cn.prepareStatement(sql225);
+            hola.executeUpdate();
+
+        } catch(SQLException ex){
+            JOptionPane.showMessageDialog(null, ex);
         }
-    
-    }catch(SQLException ex){
-        JOptionPane.showMessageDialog(null,ex);
-    }   
-        }   
-        
     }
+}
     
     void actualizar_inventario(){
         String codigo_art="", cantidad_art="";
@@ -164,8 +157,8 @@ try {
         
     }
     void sumar_productos() {
-    DecimalFormat formateador = new DecimalFormat("#########.##");
-
+    DecimalFormat formateador = new DecimalFormat("###,###,###.##");
+DecimalFormat formateador2 = new DecimalFormat("########.##");
     float sub_total2 = 0;
     float itbis_total2 = 0;
     float gran_total2 = 0;
@@ -189,9 +182,14 @@ try {
 
     gran_total2 = sub_total2 + itbis_total2;
 
-    reorden1.setText(formateador.format(sub_total2));       // SUB TOTAL
-    reorden2.setText(formateador.format(itbis_total2));     // TOTAL ITBIS
-    total_factura.setText(formateador.format(gran_total2)); // TOTAL GENERAL
+    sub_total.setText(formateador.format(sub_total2));       // SUB TOTAL
+    total_itbis.setText(formateador.format(itbis_total2));     // TOTAL ITBIS
+    total_general.setText(formateador.format(gran_total2)); // TOTAL GENERAL
+    
+    sub_total23=(formateador2.format(sub_total2)); 
+     total_itbis2=(formateador2.format(itbis_total2));
+     total_general2=(formateador2.format(gran_total2));
+     
 }
     void llenar(){
     DefaultTableModel modelo2 = (DefaultTableModel)tabla2.getModel();
@@ -305,9 +303,9 @@ try {
         id_factura.setText(registros[0]);
         descripcion.setText(registros[1]);
         cantidad.setText(registros[2]);
-        precio_compra.setText(registros[3]);
+        
         precio_venta.setText(registros[4]);
-        reorden.setText(registros[5]);
+       
         
     } catch (SQLException ex) {
         JOptionPane.showMessageDialog(null, ex);
@@ -317,25 +315,25 @@ try {
         id_factura.setText("");
         descripcion.setText("");
         cantidad.setText("");
-        precio_compra.setText("");
+        
         precio_venta.setText("");
-        reorden.setText("");
+        
         id_factura.requestFocus();
     }
     void limpiar2(){
        // codigo.setText("");
         descripcion.setText("");
         cantidad.setText("");
-        precio_compra.setText("");
+        
         precio_venta.setText("");
-        reorden.setText("");
+        
         id_factura.requestFocus();
     }
 void guardar(){
  try {
         String sql225 = "";
         sql225 = "INSERT INTO articulo(codigo,descripcion,cantidad,precio_compra,precio_venta,reorden) VALUES('"+id_factura.getText()+"'"
-                + ",'"+descripcion.getText()+"','"+cantidad.getText()+"','"+precio_compra.getText()+"','"+precio_venta.getText()+"','"+reorden.getText()+"')";
+                + ",'"+descripcion.getText()+"','"+cantidad.getText()+"','"+precio_venta.getText()+"')";
         PreparedStatement hola = cn.prepareStatement(sql225);
 
         int n;
@@ -355,37 +353,31 @@ void guardar(){
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
         id_factura = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
         descripcion = new javax.swing.JTextField();
-        Limpiar = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         jButton3 = new javax.swing.JButton();
         cantidad = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        precio_compra = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
         precio_venta = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        reorden = new javax.swing.JTextField();
-        Modificar = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
         buscar_articulo = new javax.swing.JTextField();
-        jButton2 = new javax.swing.JButton();
         jLabel8 = new javax.swing.JLabel();
-        reorden1 = new javax.swing.JTextField();
+        sub_total = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
-        reorden2 = new javax.swing.JTextField();
+        total_itbis = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
-        total_factura = new javax.swing.JTextField();
+        total_general = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabla2 = new javax.swing.JTable();
         Limpiar1 = new javax.swing.JButton();
-        codigo1 = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
         jButton4 = new javax.swing.JButton();
+        factura_credito = new javax.swing.JRadioButton();
+        factura_contado = new javax.swing.JRadioButton();
+        jButton5 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -393,24 +385,6 @@ void guardar(){
         id_factura.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 id_facturaActionPerformed(evt);
-            }
-        });
-
-        jLabel6.setText("REORDEN");
-
-        jLabel1.setText("CODIGO ARTICULO");
-
-        jButton1.setText("GRABAR");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
-            }
-        });
-
-        Limpiar.setText("ELIMINAR");
-        Limpiar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                LimpiarActionPerformed(evt);
             }
         });
 
@@ -431,16 +405,7 @@ void guardar(){
 
         jLabel3.setText("CANTIDAD");
 
-        jLabel4.setText("PRECIO DE COMPRA");
-
         jLabel5.setText("PRECIO U");
-
-        Modificar.setText("MODIFICAR");
-        Modificar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ModificarActionPerformed(evt);
-            }
-        });
 
         jLabel7.setText("BUSCAR");
 
@@ -455,40 +420,33 @@ void guardar(){
             }
         });
 
-        jButton2.setText("NUEVO");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
-            }
-        });
-
         jLabel8.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         jLabel8.setText("SUB TOTAL");
 
-        reorden1.setEditable(false);
-        reorden1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        sub_total.setEditable(false);
+        sub_total.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
 
         jLabel9.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         jLabel9.setText("TOTAL ITBIS");
 
-        reorden2.setEditable(false);
-        reorden2.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
-        reorden2.addActionListener(new java.awt.event.ActionListener() {
+        total_itbis.setEditable(false);
+        total_itbis.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        total_itbis.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                reorden2ActionPerformed(evt);
+                total_itbisActionPerformed(evt);
             }
         });
 
         jLabel10.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         jLabel10.setText("TOTAL GENERAL");
 
-        total_factura.setEditable(false);
-        total_factura.setBackground(new java.awt.Color(0, 0, 0));
-        total_factura.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
-        total_factura.setForeground(new java.awt.Color(255, 255, 0));
-        total_factura.addActionListener(new java.awt.event.ActionListener() {
+        total_general.setEditable(false);
+        total_general.setBackground(new java.awt.Color(0, 0, 0));
+        total_general.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        total_general.setForeground(new java.awt.Color(255, 255, 0));
+        total_general.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                total_facturaActionPerformed(evt);
+                total_generalActionPerformed(evt);
             }
         });
 
@@ -526,12 +484,6 @@ void guardar(){
             }
         });
 
-        codigo1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                codigo1ActionPerformed(evt);
-            }
-        });
-
         jLabel11.setText("#FACTURA");
 
         jButton4.setText("IMPRIMIR");
@@ -541,171 +493,147 @@ void guardar(){
             }
         });
 
+        buttonGroup1.add(factura_credito);
+        factura_credito.setText("FACTURA A CREDITO");
+
+        buttonGroup1.add(factura_contado);
+        factura_contado.setText("FACTURA A CONTADO");
+
+        jButton5.setText("GUARDAR FACTURA");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addComponent(jLabel6)
-                        .addGap(63, 63, 63)
-                        .addComponent(reorden, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
-                        .addComponent(jButton1)
-                        .addGap(18, 18, 18)
-                        .addComponent(Modificar)
-                        .addGap(18, 18, 18)
-                        .addComponent(Limpiar)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton2)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton3)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(Limpiar1)
-                .addGap(213, 213, 213))
-            .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jButton4)
-                        .addGap(104, 104, 104)
+                        .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel8)
-                                .addGap(90, 90, 90)
-                                .addComponent(reorden1, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel2)
+                                .addGap(5, 5, 5)
+                                .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(12, 12, 12)
+                                .addComponent(jLabel3)
+                                .addGap(5, 5, 5)
+                                .addComponent(cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(5, 5, 5)
+                                .addComponent(jLabel5)
+                                .addGap(5, 5, 5)
+                                .addComponent(precio_venta, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(jLabel7)
+                                .addGap(15, 15, 15)
+                                .addComponent(buscar_articulo, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(65, 65, 65)
+                                .addComponent(jButton3)
+                                .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel9)
-                                .addGap(77, 77, 77)
-                                .addComponent(reorden2, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel10)
-                                .addGap(52, 52, 52)
-                                .addComponent(total_factura, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(21, 21, 21)
-                            .addComponent(jLabel1)
-                            .addGap(18, 18, 18)
-                            .addComponent(codigo1, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(97, 97, 97)
-                            .addComponent(jLabel11)
-                            .addGap(6, 6, 6)
-                            .addComponent(id_factura, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(27, 27, 27)
-                            .addComponent(jLabel4)
-                            .addGap(5, 5, 5)
-                            .addComponent(precio_compra, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(layout.createSequentialGroup()
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(layout.createSequentialGroup()
-                                    .addGap(12, 12, 12)
-                                    .addComponent(jLabel7))
-                                .addComponent(jLabel2))
-                            .addGap(5, 5, 5)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(buscar_articulo, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGap(12, 12, 12)
-                            .addComponent(jLabel3)
-                            .addGap(5, 5, 5)
-                            .addComponent(cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(5, 5, 5)
-                            .addComponent(jLabel5)
-                            .addGap(5, 5, 5)
-                            .addComponent(precio_venta, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(0, 0, Short.MAX_VALUE)
+                                        .addComponent(jLabel10))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(factura_contado)
+                                            .addComponent(factura_credito))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addComponent(jLabel9)
+                                            .addComponent(jLabel8)))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(jButton4)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jButton5)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addGap(35, 35, 35)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(sub_total, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(total_itbis, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(total_general, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                .addGap(0, 48, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel11)
+                .addGap(18, 18, 18)
+                .addComponent(id_factura, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(Limpiar1)
+                .addGap(33, 33, 33))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(34, 34, 34)
-                        .addComponent(jLabel1))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(31, 31, 31)
-                        .addComponent(codigo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel11)
-                            .addComponent(id_factura, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(70, 70, 70)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(3, 3, 3)
-                        .addComponent(jLabel4))
-                    .addComponent(precio_compra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(41, 41, 41)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(4, 4, 4)
-                                .addComponent(jLabel6))
-                            .addComponent(reorden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(7, 7, 7)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(id_factura, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel11))
+                            .addComponent(Limpiar1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 162, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButton3)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(buscar_articulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel7)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(24, 24, 24)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButton1)
-                                    .addComponent(Modificar)
-                                    .addComponent(Limpiar)
-                                    .addComponent(jButton2)))))
-                    .addComponent(Limpiar1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(19, 19, 19)
-                        .addComponent(jLabel7)
+                                .addGap(21, 21, 21)
+                                .addComponent(jLabel2))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addComponent(jLabel3))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addComponent(jLabel5))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(precio_venta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(34, 34, 34)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(sub_total, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel8)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addGap(16, 16, 16)
-                        .addComponent(jLabel2))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(total_itbis, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel9)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(13, 13, 13)
-                        .addComponent(buscar_articulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(13, 13, 13)
-                        .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(51, 51, 51)
-                        .addComponent(jLabel3))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(48, 48, 48)
-                        .addComponent(cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(51, 51, 51)
-                        .addComponent(jLabel5))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(48, 48, 48)
-                        .addComponent(precio_venta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(4, 4, 4)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(factura_credito)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(factura_contado)))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(jLabel8))
-                    .addComponent(reorden1, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(jLabel9))
-                    .addComponent(reorden2, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4))
-                .addGap(7, 7, 7)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(10, 10, 10)
-                        .addComponent(jLabel10))
-                    .addComponent(total_factura, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(total_general, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel10))
+                .addContainerGap(37, Short.MAX_VALUE))
         );
 
         pack();
@@ -720,158 +648,29 @@ id_factura.requestFocus();
         buscar();
     }//GEN-LAST:event_id_facturaActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        if(id_factura.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            id_factura.requestFocus();
-            return;
-        }
-        if(descripcion.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            descripcion.requestFocus();
-            return;
-        }
-        if(cantidad.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            cantidad.requestFocus();
-            return;
-        }
-        if(precio_compra.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            precio_compra.requestFocus();
-            return;
-        }
-        if(precio_venta.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            precio_venta.requestFocus();
-            return;
-        }
-        if(reorden.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            reorden.requestFocus();
-            return;
-        }
-        
-        guardar();
-        cargar_datos();
-        limpiar();
-    }//GEN-LAST:event_jButton1ActionPerformed
-
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
 this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
-    private void LimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LimpiarActionPerformed
-if(id_factura.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            id_factura.requestFocus();
-            return;
-        }
-        if(descripcion.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"LA DESCRIPCION ESTA EN BLANCO");
-            descripcion.requestFocus();
-            return;
-        }
-        if(cantidad.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"LA CANTIDAD ESTA EN BLANCO");
-            cantidad.requestFocus();
-            return;
-        }
-        if(precio_compra.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL PRECIO_COMPRA ESTA EN BLANCO");
-            precio_compra.requestFocus();
-            return;
-        }
-        if(precio_venta.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL PRECIO_VENTA ESTA EN BLANCO");
-            precio_venta.requestFocus();
-            return;
-        }
-        if(reorden.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL REORDEN ESTA EN BLANCO");
-            reorden.requestFocus();
-            return;
-        }
-       try {
-        PreparedStatement psU = cn.prepareStatement("delete from articulo where  codigo='"+id_factura.getText()+"'");
-        psU.executeUpdate();
-        
-        JOptionPane.showMessageDialog(null,"DATOS ELIMINADOS."); // <-- DENTRO del try
-        
-    } catch (SQLException ex) {
-        Logger.getLogger(factura.class.getName()).log(Level.SEVERE, null, ex);
-    }
-    
-    limpiar();    
-    }//GEN-LAST:event_LimpiarActionPerformed
-
-    private void ModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ModificarActionPerformed
- if(id_factura.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
-            id_factura.requestFocus();
-            return;
-        }
-        if(descripcion.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"LA DESCRIPCION ESTA EN BLANCO");
-            descripcion.requestFocus();
-            return;
-        }
-        if(cantidad.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"LA CANTIDAD ESTA EN BLANCO");
-            cantidad.requestFocus();
-            return;
-        }
-        if(precio_compra.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL PRECIO_COMPRA ESTA EN BLANCO");
-            precio_compra.requestFocus();
-            return;
-        }
-        if(precio_venta.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL PRECIO_VENTA ESTA EN BLANCO");
-            precio_venta.requestFocus();
-            return;
-        }
-        if(reorden.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"EL REORDEN ESTA EN BLANCO");
-            reorden.requestFocus();
-            return;
-        }
-       try {
-        PreparedStatement psU = cn.prepareStatement("UPDATE articulo SET descripcion='"+descripcion.getText()+"', cantidad='"+cantidad.getText()+"', "
-+ "precio_compra='"+precio_compra.getText()+"', precio_venta='"+precio_venta.getText()+"', reorden='"+reorden.getText()+"' WHERE codigo='"+id_factura.getText()+"'");
-        psU.executeUpdate();
-        
-        JOptionPane.showMessageDialog(null,"DATOS MODIFICADOS."); // <-- DENTRO del try
-        
-    } catch (SQLException ex) {
-        Logger.getLogger(factura.class.getName()).log(Level.SEVERE, null, ex);
-    }
-    cargar_datos();
-    limpiar();
-    }//GEN-LAST:event_ModificarActionPerformed
-
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
-
     private void buscar_articuloKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_buscar_articuloKeyReleased
-int tecla = evt.getKeyCode();
-int nk27 = 112;
-if (tecla == nk27) {
-    if(total_factura.getText().equals("")){
-        JOptionPane.showMessageDialog(null,"DEBES FACTURAR AL MENOS UN PRODUCTO");
-        buscar_articulo.requestFocus();
-        return;
+
+    int tecla = evt.getKeyCode();
+    int nk27 = 112;
+    if (tecla == nk27) {
+        if(total_general.getText().equals("")){
+            JOptionPane.showMessageDialog(null,"DEBES FACTURAR AL MENOS UN PRODUCTO");
+            buscar_articulo.requestFocus();
+            return;
+        }
     }
-}
 
     int nk123 = 123;
     if (tecla == nk123) {
-        registro_articulo2 window=new registro_articulo2();
-    
-    window.setVisible(true); //para llamar un form y que me vea
-    window.setLocationRelativeTo(null);
-}
+        registro_articulo2 window = new registro_articulo2(this);  
+        window.setVisible(true);
+        window.setLocationRelativeTo(null);
+    }
+
     }//GEN-LAST:event_buscar_articuloKeyReleased
 
     private void buscar_articuloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscar_articuloActionPerformed
@@ -884,21 +683,12 @@ if (buscar_articulo.getText().equals("")){
         
     }//GEN-LAST:event_buscar_articuloActionPerformed
 
-    private void reorden2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reorden2ActionPerformed
+    private void total_itbisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_total_itbisActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_reorden2ActionPerformed
+    }//GEN-LAST:event_total_itbisActionPerformed
 
     private void tabla2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabla2MouseClicked
-        int fila = tabla2.getSelectedRow();
-        if(fila >= 0){
-            id_factura.setText(tabla2.getValueAt(fila, 0).toString());
-            descripcion.setText(tabla2.getValueAt(fila, 1).toString());
-            cantidad.setText(tabla2.getValueAt(fila, 2).toString());
-            precio_compra.setText(tabla2.getValueAt(fila, 3).toString());
-            reorden.setText(tabla2.getValueAt(fila, 4).toString());
-            precio_venta.setText(tabla2.getValueAt(fila, 5).toString());
-
-        }
+       
     }//GEN-LAST:event_tabla2MouseClicked
 
     private void cantidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cantidadActionPerformed
@@ -912,12 +702,12 @@ if (cantidad.getText().equals("")){
         sumar_productos();// TODO add your handling code here:
     }//GEN-LAST:event_cantidadActionPerformed
 
-    private void total_facturaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_total_facturaActionPerformed
+    private void total_generalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_total_generalActionPerformed
 
-    }//GEN-LAST:event_total_facturaActionPerformed
+    }//GEN-LAST:event_total_generalActionPerformed
 
     private void Limpiar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Limpiar1ActionPerformed
-if(total_factura.getText().equals("")){
+if(total_general.getText().equals("")){
     JOptionPane.showMessageDialog(null,"NO HA FACTURADO NADA");
     return;
 }
@@ -941,15 +731,18 @@ factura window=new factura();
         
     }//GEN-LAST:event_Limpiar1ActionPerformed
 
-    private void codigo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_codigo1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_codigo1ActionPerformed
-
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
 imprimir();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
-    
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+if(factura_credito.isSelected()){
+tipo_factura="CREDITO";
+    }//GEN-LAST:event_jButton5ActionPerformed
+if(factura_contado.isSelected()){
+tipo_factura="CONTADO";
+    }                      
+    }
     public static void main(String args[]) {
        
 
@@ -961,39 +754,35 @@ imprimir();        // TODO add your handling code here:
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Limpiar;
     private javax.swing.JButton Limpiar1;
-    private javax.swing.JButton Modificar;
     public static javax.swing.JTextField buscar_articulo;
+    private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JTextField cantidad;
-    private javax.swing.JTextField codigo1;
     private javax.swing.JTextField descripcion;
+    private javax.swing.JRadioButton factura_contado;
+    private javax.swing.JRadioButton factura_credito;
     private javax.swing.JTextField id_factura;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField precio_compra;
     private javax.swing.JTextField precio_venta;
-    private javax.swing.JTextField reorden;
-    private javax.swing.JTextField reorden1;
-    private javax.swing.JTextField reorden2;
+    private javax.swing.JTextField sub_total;
     private javax.swing.JTable tabla2;
-    private javax.swing.JTextField total_factura;
+    private javax.swing.JTextField total_general;
+    private javax.swing.JTextField total_itbis;
     // End of variables declaration//GEN-END:variables
 String reorden5="",precio_compra5="";
     conectar cc= new conectar();
     Connection cn = cc.conexion();
+    String tipo_factura="";
+     String total_itbis2="",sub_total23="", total_general2="";
 }
