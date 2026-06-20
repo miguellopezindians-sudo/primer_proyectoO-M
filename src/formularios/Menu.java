@@ -35,6 +35,11 @@ public class Menu extends javax.swing.JFrame {
         jMenu1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         jMenuItem1.setText("REGISTRAR CLIENTES");
+        jMenuItem1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem1ActionPerformed(evt);
+            }
+        });
         jMenu1.add(jMenuItem1);
 
         jMenuItem2.setText("FACTURACION");
@@ -101,6 +106,10 @@ new calculo_matematico().setVisible(true);        // TODO add your handling code
     private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
  new registro_articulo2().setVisible(true);       // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+  new cliente().setVisible(true);       // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     
     public static void main(String args[]) {
