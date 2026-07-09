@@ -39,6 +39,27 @@ public class factura extends javax.swing.JFrame {
       subir_num_factura();
       factura_contado.setSelected(true);
     }
+    void guardar_factura() {
+  
+     
+            try {
+                String sql2 = "";
+                sql2 = "INSERT INTO factura2(num_factura,tipo_factura,fecha,sub_total,itbis,total,id_cliente,nom_cliente"
+                + ")VALUES('" + id_factura.getText() + "','" + tipo_factura+ "',now(),'" + sub_total23+ "','" + total_itbis2+ "','" + total_general2+ "','" + id_cliente.getText() + "','" +nom_cliente.getText()+ "')";
+                PreparedStatement psz2 = cn.prepareStatement(sql2);
+
+                int n;
+                n = psz2.executeUpdate();
+                if (n > 0) {
+
+                }
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null, ex);
+            }
+        
+       
+    
+}
     void imprimir() {
     DecimalFormat formateador = new DecimalFormat("#,###,###,###.##");
     ArrayList lista = new ArrayList();
@@ -98,39 +119,27 @@ try {
     JOptionPane.showMessageDialog(null, ex);
 }
     }
-      void grabar_factura(){
-    try {
-        String sql225 = "INSERT INTO factura(id_factura, fecha_fac, id_usuario, id_cliente, " +
-                "tipo_factura, tipo_pago, sub_total, itbis, total) " +
-                "VALUES('" + id_factura.getText() + "', now(), '001', '002', " +
-                "'AL CONTADO', 'EFECTIVO', '" + sub_total23 + "', " +
-                "'" + total_itbis2 + "', '" + total_general2 + "')";
-
-        PreparedStatement hola = cn.prepareStatement(sql225);
-        int n = hola.executeUpdate();
-        if (n > 0) {
-            //JOptionPane.showMessageDialog(null, "FACTURA GRABADA");
-        }
-
-    } catch(SQLException ex){
-        JOptionPane.showMessageDialog(null, ex);
-    }
-}
+     
     void grabar_detalle(){
     for (int i = 0; i < tabla2.getRowCount(); i++) {
         try {
-            String sql225 = "INSERT INTO detalle_factura(id_factura, id_articulo, des_articulo, " +
-                    "cant, precio, itbis, importe2) VALUES(" +
-                    "'" + id_factura.getText() + "', " +           // ✅ ID real
+            String sql225 = "INSERT INTO detalle_factura(id_factura,id_articulo,des_articulo, " +
+                    "cant,precio,itbis,importe2) VALUES(" +
+                    "'" + id_factura.getText() + "', " +           
                     "'" + tabla2.getValueAt(i, 0).toString() + "', " +
                     "'" + tabla2.getValueAt(i, 1).toString() + "', " +
                     "'" + tabla2.getValueAt(i, 2).toString() + "', " +
                     "'" + tabla2.getValueAt(i, 4).toString() + "', " +
                     "'" + tabla2.getValueAt(i, 5).toString() + "', " +
                     "'" + tabla2.getValueAt(i, 6).toString() + "')";
+                           
 
-            PreparedStatement hola = cn.prepareStatement(sql225);
-            hola.executeUpdate();
+            PreparedStatement psz2 = cn.prepareStatement(sql225);
+            
+            int n;
+            n = psz2.executeUpdate();
+            if (n > 0) {
+            }
 
         } catch(SQLException ex){
             JOptionPane.showMessageDialog(null, ex);
@@ -193,46 +202,40 @@ DecimalFormat formateador2 = new DecimalFormat("########.##");
 }
     void llenar(){
     DefaultTableModel modelo2 = (DefaultTableModel)tabla2.getModel();
-//modelo2.getDataVector().clear();
-float precio_venta6=Float.parseFloat(precio_venta.getText());
-float cantidad2=Float.parseFloat(cantidad.getText());
-float import3=cantidad2*precio_venta6;
-float t_itbis=18f/100f;
-float t_itbis2=(import3*18)/100;
+    float precio_venta6=Float.parseFloat(precio_venta.getText());
+    float cantidad2=Float.parseFloat(cantidad.getText());
+    float import3=cantidad2*precio_venta6;
+    
+    float porcentaje_itbis = Float.parseFloat(itbis5);       // % guardado en el artículo
+    float t_itbis2=(import3*porcentaje_itbis)/100;           // usa el % real, no 18 fijo
+    
+    float total_precio_venta=cantidad2*precio_venta6;
+    float importeS=total_precio_venta;
 
+    Object [] registros = new Object[8];
 
-
-//float itbis_total=cantidad2*t_itbis2;
-float total_precio_venta=cantidad2*precio_venta6;
-float importeS=total_precio_venta;
-
-Object [] registros = new Object[8];
-
-
-        registros[0] = buscar_articulo.getText();
-        registros[1] = descripcion.getText();
-        registros[2] = String.valueOf(cantidad2);
-        registros[3] = precio_compra5;
-        registros[4] = precio_venta.getText();
-        registros[5] = String.valueOf(t_itbis2);
-        registros[6] = String.valueOf(importeS);
-        
-        modelo2.addRow(registros);
+    registros[0] = buscar_articulo.getText();
+    registros[1] = descripcion.getText();
+    registros[2] = String.valueOf(cantidad2);
+    registros[3] = precio_compra5;
+    registros[4] = precio_venta.getText();
+    registros[5] = String.valueOf(t_itbis2);
+    registros[6] = String.valueOf(importeS);
+    
+    modelo2.addRow(registros);
     
     tabla2.setModel(modelo2); 
-buscar_articulo.setText("");
-descripcion.setText("");
-cantidad.setText("");
-precio_venta.setText("");
-buscar_articulo.requestFocus();
-
-    
-    }
+    buscar_articulo.setText("");
+    descripcion.setText("");
+    cantidad.setText("");
+    precio_venta.setText("");
+    buscar_articulo.requestFocus();
+}
     void buscar_articulo(){
     
 
 String[] registros = new String[8];
-String sql = "SELECT codigo,descripcion,cantidad,precio_compra,precio_venta,reorden FROM articulo where codigo='"+buscar_articulo.getText()+"'";
+String sql = "SELECT codigo,descripcion,cantidad,precio_compra,precio_venta,reorden,itbis FROM articulo where codigo='"+buscar_articulo.getText()+"'";
 
 try {
     Statement st = cn.createStatement();
@@ -245,6 +248,7 @@ try {
         registros[3] = rs.getString("precio_compra");
         registros[4] = rs.getString("precio_venta");
         registros[5] = rs.getString("reorden");
+        registros[6] = rs.getString("itbis");
         
     }
     descripcion.setText(registros[1]);
@@ -252,7 +256,7 @@ try {
     precio_venta.setText(registros[4]);
     reorden5=registros[5];
     precio_compra5=registros[3];
-    
+    itbis5=registros[6];
     cantidad.requestFocus();
 } catch (SQLException ex) {
     JOptionPane.showMessageDialog(null, ex);
@@ -381,7 +385,7 @@ void guardar(){
         jLabel1 = new javax.swing.JLabel();
         id_cliente = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        cliente = new javax.swing.JTextField();
+        nom_cliente = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -389,6 +393,12 @@ void guardar(){
         id_factura.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 id_facturaActionPerformed(evt);
+            }
+        });
+
+        descripcion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                descripcionActionPerformed(evt);
             }
         });
 
@@ -461,7 +471,15 @@ void guardar(){
             new String [] {
                 "CODIGO", "DESCRIPCION", "CANTIDAD", "PRECIO_COMPRA", "PRECIO_UNIDAD", "ITBIS", "IMPORTE"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tabla2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tabla2MouseClicked(evt);
@@ -530,14 +548,14 @@ void guardar(){
 
         jLabel4.setText("cliente");
 
-        cliente.addActionListener(new java.awt.event.ActionListener() {
+        nom_cliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                clienteActionPerformed(evt);
+                nom_clienteActionPerformed(evt);
             }
         });
-        cliente.addKeyListener(new java.awt.event.KeyAdapter() {
+        nom_cliente.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
-                clienteKeyReleased(evt);
+                nom_clienteKeyReleased(evt);
             }
         });
 
@@ -615,7 +633,7 @@ void guardar(){
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(nom_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
@@ -635,7 +653,7 @@ void guardar(){
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(nom_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 113, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -763,26 +781,26 @@ if (cantidad.getText().equals("")){
 
     private void Limpiar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Limpiar1ActionPerformed
 if(total_general.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"NO HA FACTURADO NADA");
-    return;
-}
-subir_num_factura();
-actualizar_inventario(); 
-grabar_factura();
-grabar_detalle();
-try {
+        JOptionPane.showMessageDialog(null,"NO HA FACTURADO NADA");
+        return;
+    }
+    subir_num_factura();
+    actualizar_inventario();
+    guardar_factura();      
+    grabar_detalle();
+    try {
         PreparedStatement psU = cn.prepareStatement("UPDATE contador SET id_factura=id_factura+1");
         psU.executeUpdate();
-      
-        
+
     } catch (SQLException ex) {
         Logger.getLogger(factura.class.getName()).log(Level.SEVERE, null, ex);
     }
-this.dispose();
-factura window=new factura();
-    
-    window.setVisible(true); //para llamar un form y que me vea
+    this.dispose();
+    factura window=new factura();
+
+    window.setVisible(true);
     window.setLocationRelativeTo(null);
+
         
     }//GEN-LAST:event_Limpiar1ActionPerformed
 
@@ -797,6 +815,28 @@ tipo_factura="CREDITO";
 if(factura_contado.isSelected()){
 tipo_factura="CONTADO";
     } 
+guardar_factura();
+grabar_detalle();
+ 
+        
+        
+    
+   
+    try {
+        PreparedStatement psU = cn.prepareStatement("UPDATE contador SET id_factura=id_factura+1");
+        psU.executeUpdate();
+      
+        
+    } catch (SQLException ex) {
+        Logger.getLogger(factura.class.getName()).log(Level.SEVERE, null, ex);
+    }
+    
+        
+      JOptionPane.showMessageDialog(null,"FACTURA REGISTRADA CON EXITO");
+      this.dispose();
+      new factura().setVisible(true);
+        
+    
     
     }//GEN-LAST:event_jButton5ActionPerformed
 
@@ -808,17 +848,21 @@ tipo_factura="CONTADO";
         // TODO add your handling code here:
     }//GEN-LAST:event_id_clienteKeyReleased
 
-    private void clienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clienteActionPerformed
+    private void nom_clienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nom_clienteActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_clienteActionPerformed
+    }//GEN-LAST:event_nom_clienteActionPerformed
 
-    private void clienteKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_clienteKeyReleased
+    private void nom_clienteKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_nom_clienteKeyReleased
         // TODO add your handling code here:
-    }//GEN-LAST:event_clienteKeyReleased
+    }//GEN-LAST:event_nom_clienteKeyReleased
 
     private void id_clienteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_id_clienteMouseClicked
 new cliente().setVisible(true);        // TODO add your handling code here:
     }//GEN-LAST:event_id_clienteMouseClicked
+
+    private void descripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_descripcionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_descripcionActionPerformed
     
 
 
@@ -837,7 +881,6 @@ new cliente().setVisible(true);        // TODO add your handling code here:
     public static javax.swing.JTextField buscar_articulo;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JTextField cantidad;
-    public static javax.swing.JTextField cliente;
     private javax.swing.JTextField descripcion;
     private javax.swing.JRadioButton factura_contado;
     private javax.swing.JRadioButton factura_credito;
@@ -857,13 +900,14 @@ new cliente().setVisible(true);        // TODO add your handling code here:
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
+    public static javax.swing.JTextField nom_cliente;
     private javax.swing.JTextField precio_venta;
     private javax.swing.JTextField sub_total;
     private javax.swing.JTable tabla2;
     private javax.swing.JTextField total_general;
     private javax.swing.JTextField total_itbis;
     // End of variables declaration//GEN-END:variables
-String reorden5="",precio_compra5="";
+String reorden5="",precio_compra5="",itbis5="";
     conectar cc= new conectar();
     Connection cn = cc.conexion();
     String tipo_factura="";

@@ -215,6 +215,11 @@ void filtrar1(String valor){
         });
 
         jButton4.setText("ACTUALIZAR DATOS");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
 
         jButton5.setText("ELI MINAR DATOS");
         jButton5.addActionListener(new java.awt.event.ActionListener() {
@@ -500,7 +505,7 @@ int fila = t_tabla1.getSelectedRow();
 
     if (fila >= 0 && factura.id_cliente != null) {
         factura.id_cliente.setText(t_tabla1.getValueAt(fila, 0).toString());
-        factura.cliente.setText(t_tabla1.getValueAt(fila, 1).toString()+" "+t_tabla1.getValueAt(fila,2).toString());
+        factura.nom_cliente.setText(t_tabla1.getValueAt(fila, 1).toString()+" "+t_tabla1.getValueAt(fila,2).toString());
         factura.buscar_articulo.requestFocus();
         this.dispose();
     }
@@ -511,6 +516,22 @@ int fila = t_tabla1.getSelectedRow();
     private void buscar1KeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_buscar1KeyReleased
 filtrar1(buscar1.getText());         // TODO add your handling code here:
     }//GEN-LAST:event_buscar1KeyReleased
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+ 
+    if (id_cliente.getText().equals("")) {
+        JOptionPane.showMessageDialog(null, "EL ID DEL CLIENTE ESTA NO PUEDE ESTAR EN BLANCO");
+        id_cliente.requestFocus();
+        return;
+    }
+
+    if (nombre.getText().equals("")) {
+        JOptionPane.showMessageDialog(null, "EL NOMBRE NO PUEDE ESTAR EN BLANCO");
+        nombre.requestFocus();
+        return;
+    }
+      // TODO add your handling code here:
+    }//GEN-LAST:event_jButton4ActionPerformed
 
     /**
      * @param args the command line arguments

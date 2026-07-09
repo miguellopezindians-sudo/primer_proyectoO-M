@@ -66,7 +66,12 @@ public class Menu extends javax.swing.JFrame {
         });
         jMenu1.add(jMenuItem4);
 
-        jMenuItem5.setText("REGISTRAR SUPLIDORES");
+        jMenuItem5.setText("TIPO ARTICULO");
+        jMenuItem5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem5ActionPerformed(evt);
+            }
+        });
         jMenu1.add(jMenuItem5);
 
         jMenuBar1.add(jMenu1);
@@ -110,6 +115,10 @@ new calculo_matematico().setVisible(true);        // TODO add your handling code
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
   new cliente().setVisible(true);       // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+new tipo_articulo().setVisible(true);         // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem5ActionPerformed
 
     
     public static void main(String args[]) {

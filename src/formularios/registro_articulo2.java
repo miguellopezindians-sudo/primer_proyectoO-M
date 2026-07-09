@@ -15,12 +15,15 @@ import primer_proyectoo.m.conectar;
 
 public class registro_articulo2 extends javax.swing.JFrame {
 //variables publicas.
+    String id_tipo_articulo="",descripcion1="";
     
     public registro_articulo2() {
+       
          //inicia.
         initComponents();
         cargar_datos();
         buscar.requestFocus();
+        tipo_articulo();
     }
     public registro_articulo2(factura f) {
     initComponents();
@@ -29,6 +32,29 @@ public class registro_articulo2 extends javax.swing.JFrame {
     factura_padre = f;
 }
     // las funciones.
+    void tipo_articulo() {
+    try {
+        conectar cc = new conectar();
+        Connection cn = cc.conexion();
+        jComboBox1.removeAllItems();
+        String sql = "SELECT id_tipo_articulo,descripcion1 FROM tipo_articulo";
+
+        try {
+            Statement st = cn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+
+            while (rs.next()) {
+                jComboBox1.addItem(rs.getString("id_tipo_articulo") + "-" + rs.getString("descripcion1"));
+            }
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(null, ex);
+        }
+        cn.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, e);
+    }
+}
     void nuevo(){
         codigo.setText("");
         descripcion.setText("");
@@ -38,12 +64,13 @@ public class registro_articulo2 extends javax.swing.JFrame {
         itbis.setText("");
         reorden.setText("");
         codigo.requestFocus(); 
+        
     }
     void filtrar(String valor){
     DefaultTableModel modelo2 = (DefaultTableModel)t_datos2.getModel();
     modelo2.setRowCount(0);
 
-    String[] registros = new String[8];
+    String[] registros = new String[9];
     String sql = "SELECT codigo,descripcion,cantidad,precio_compra,precio_venta,itbis,reorden,date_format(fecha,'%d-%m-%Y') as fecha FROM articulo WHERE UPPER(codigo) LIKE UPPER('%"+valor+"%') OR UPPER(descripcion) LIKE UPPER('%"+valor+"%')";
 
     try {
@@ -58,6 +85,7 @@ public class registro_articulo2 extends javax.swing.JFrame {
             registros[4] = rs.getString("precio_venta");
             registros[5] = rs.getString("itbis");
             registros[6] = rs.getString("reorden");
+           
             registros[7] = rs.getString("fecha");
             modelo2.addRow(registros);
         }
@@ -69,7 +97,7 @@ public class registro_articulo2 extends javax.swing.JFrame {
 DefaultTableModel modelo2 = (DefaultTableModel)t_datos2.getModel();
 modelo2.getDataVector().clear();
 
-String[] registros = new String[8];
+String[] registros = new String[9];
 String sql = "SELECT codigo,descripcion,cantidad,precio_compra,precio_venta,itbis,reorden,date_format(fecha,'%d-%m-%Y') as fecha FROM articulo";
 
 try {
@@ -84,6 +112,7 @@ try {
         registros[4] = rs.getString("precio_venta");
         registros[5] = rs.getString("itbis");
         registros[6] = rs.getString("reorden");
+        
         registros[7] = rs.getString("fecha");
         modelo2.addRow(registros);
     }
@@ -94,7 +123,7 @@ try {
     }
     void buscar(){
 
-String[] registros = new String[8];
+String[] registros = new String[9];
 String sql = "SELECT codigo,descripcion,cantidad,precio_compra,precio_venta,itbis,reorden FROM articulo where codigo='"+codigo.getText()+"'";
 try {
     Statement st = cn.createStatement();
@@ -108,6 +137,7 @@ try {
         registros[4] = rs.getString("precio_venta");
         registros[5] = rs.getString("itbis");
         registros[6] = rs.getString("reorden");
+         
        
     }
   descripcion.setText(registros[1]);
@@ -116,6 +146,7 @@ try {
   precio_venta.setText(registros[4]);
   itbis.setText(registros[5]);
   reorden.setText(registros[6]);
+  
   
 } catch (SQLException ex){
     JOptionPane.showMessageDialog(null,ex);
@@ -130,6 +161,7 @@ try {
         precio_venta.setText("");
         itbis.setText("");
         reorden.setText("");
+        
         codigo.requestFocus();
     }
     
@@ -141,24 +173,21 @@ try {
         precio_venta.setText("");
         itbis.setText("");
         reorden.setText("");
+         
         codigo.requestFocus();
     }
 void guardar(){
-    
     try {
-    String sql225="";
-    sql225= "INSERT INTO articulo(codigo,descripcion,cantidad,precio_compra,precio_venta,itbis,reorden,fecha) VALUES ('"+codigo.getText()+"','"+descripcion.getText()+"','"+cantidad.getText()+"','"+precio_compra.getText()+"','"+precio_venta.getText()+"','"+itbis.getText()+"','"+reorden.getText()+"',CURDATE())";
-    PreparedStatement psk22 = cn.prepareStatement(sql225);
+        String sql225 = "INSERT INTO articulo(codigo,descripcion,cantidad,precio_compra,precio_venta,itbis,reorden,id_tipo_articulo,fecha) VALUES ('"+codigo.getText()+"','"+descripcion.getText()+"','"+cantidad.getText()+"','"+precio_compra.getText()+"','"+precio_venta.getText()+"','"+itbis.getText()+"','"+reorden.getText()+"','"+v1.getText()+"',CURDATE())";
+        PreparedStatement psk22 = cn.prepareStatement(sql225);
 
-    int n;
-    n= psk22.executeUpdate();
-    if(n>0){
-        JOptionPane.showMessageDialog(null, "DATOS GRABADO");
+        int n = psk22.executeUpdate();
+        if(n>0){
+            JOptionPane.showMessageDialog(null, "DATOS GRABADO");
+        }
+    } catch(SQLException ex){
+        JOptionPane.showMessageDialog(null,ex);
     }
-
-} catch(SQLException ex){
-    JOptionPane.showMessageDialog(null,ex);
-}
 }
     
     @SuppressWarnings("unchecked")
@@ -180,6 +209,11 @@ void guardar(){
         jLabel6 = new javax.swing.JLabel();
         itbis = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        v1 = new javax.swing.JTextField();
+        v2 = new javax.swing.JTextField();
+        jButton6 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         t_datos2 = new javax.swing.JTable();
         jLabel7 = new javax.swing.JLabel();
@@ -256,65 +290,119 @@ void guardar(){
 
         jLabel8.setText("ITBIS");
 
+        jLabel9.setText("TIPO ARTICULO");
+
+        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBox1ActionPerformed(evt);
+            }
+        });
+
+        v1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                v1ActionPerformed(evt);
+            }
+        });
+
+        v2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                v2ActionPerformed(evt);
+            }
+        });
+
+        jButton6.setText("TIPO DE ARTICULO");
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel1)
-                    .addComponent(jLabel8))
-                .addGap(27, 27, 27)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(reorden, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(precio_compra, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(codigo, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(cantidad, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addComponent(precio_venta, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(itbis, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(164, Short.MAX_VALUE))
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel1))
+                        .addGap(27, 27, 27)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(reorden, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(precio_compra, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(codigo, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(cantidad, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(precio_venta, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(itbis, javax.swing.GroupLayout.Alignment.LEADING))
+                                .addGap(50, 50, 50)
+                                .addComponent(jLabel9)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(v2, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(v1, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
+                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(jLabel8))
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(codigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4))
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(8, 8, 8)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(jLabel1)
+                                    .addComponent(codigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(17, 17, 17)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(descripcion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel4))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel6)))
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addComponent(v1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(v2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel5)
+                            .addComponent(precio_compra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(precio_venta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel6))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(precio_compra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(precio_venta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(itbis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel8))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(jLabel8)
+                    .addComponent(itbis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(8, 8, 8)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(reorden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
-                .addGap(29, 29, 29))
+                .addContainerGap(60, Short.MAX_VALUE))
         );
 
         t_datos2.setModel(new javax.swing.table.DefaultTableModel(
@@ -411,6 +499,9 @@ void guardar(){
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1019, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 55, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -426,26 +517,22 @@ void guardar(){
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButton4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton3)))
+                        .addComponent(jButton3))
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1019, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 26, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1)
                     .addComponent(jButton2)
                     .addComponent(jButton4)
                     .addComponent(jButton5)
                     .addComponent(jButton3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                .addGap(13, 17, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(buscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel7))
@@ -517,6 +604,49 @@ if(descripcion.getText().equals("")){
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
 
+                                        
+
+if(codigo.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
+    codigo.requestFocus();
+    return;
+}
+if(descripcion.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"LA DESCRIPCION ESTA EN BLANCO");
+    descripcion.requestFocus();
+    return;
+}
+if(cantidad.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"LA CANTIDAD ESTA EN BLANCO");
+    cantidad.requestFocus();
+    return;
+}
+if(precio_compra.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL PRECIO COMPRA ESTA EN BLANCO");
+    precio_compra.requestFocus();
+    return;
+}
+if(precio_venta.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL PRECIO VENTA ESTA EN BLANCO");
+    precio_venta.requestFocus();
+    return;
+}
+if(itbis.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL ITBIS ESTA EN BLANCO. EJEMPLO: 18");
+    itbis.requestFocus();
+    return;
+}
+if(reorden.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL REORDEN ESTA EN BLANCO");
+    reorden.requestFocus();
+    return;
+}
+if(v1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"DEBE SELECCIONAR UN TIPO DE ARTICULO");
+    jComboBox1.requestFocus();
+    return;
+}
+
 try {
     java.sql.Statement st = cn.createStatement();
     java.sql.ResultSet rs = st.executeQuery("SELECT codigo FROM articulo WHERE codigo='"+codigo.getText()+"'");
@@ -532,6 +662,8 @@ try {
 guardar();
 cargar_datos();
 
+    
+
    
 // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -541,9 +673,51 @@ this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+                                       
+
+if(codigo.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL CODIGO ESTA EN BLANCO");
+    codigo.requestFocus();
+    return;
+}
+if(descripcion.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"LA DESCRIPCION ESTA EN BLANCO");
+    descripcion.requestFocus();
+    return;
+}
+if(cantidad.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"LA CANTIDAD ESTA EN BLANCO");
+    cantidad.requestFocus();
+    return;
+}
+if(precio_compra.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL PRECIO COMPRA ESTA EN BLANCO");
+    precio_compra.requestFocus();
+    return;
+}
+if(precio_venta.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL PRECIO VENTA ESTA EN BLANCO");
+    precio_venta.requestFocus();
+    return;
+}
+if(itbis.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL ITBIS ESTA EN BLANCO. EJEMPLO: 18");
+    itbis.requestFocus();
+    return;
+}
+if(reorden.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL REORDEN ESTA EN BLANCO");
+    reorden.requestFocus();
+    return;
+}
+if(v1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"DEBE SELECCIONAR UN TIPO DE ARTICULO");
+    jComboBox1.requestFocus();
+    return;
+}
 
 try {
-    PreparedStatement psu = cn.prepareStatement("UPDATE articulo SET descripcion='"+descripcion.getText()+"',cantidad='"+cantidad.getText()+"',precio_compra='"+precio_compra.getText()+"',precio_venta='"+precio_venta.getText()+"',itbis='"+itbis.getText()+"',reorden='"+reorden.getText()+"' where codigo='"+codigo.getText()+"'");
+    PreparedStatement psu = cn.prepareStatement("UPDATE articulo SET descripcion='"+descripcion.getText()+"',cantidad='"+cantidad.getText()+"',precio_compra='"+precio_compra.getText()+"',precio_venta='"+precio_venta.getText()+"',itbis='"+itbis.getText()+"',reorden='"+reorden.getText()+"',id_tipo_articulo='"+v1.getText()+"' where codigo='"+codigo.getText()+"'");
     
     psu.executeUpdate();
 JOptionPane.showMessageDialog(null,"DATOS MODIFICADOS");
@@ -552,7 +726,8 @@ JOptionPane.showMessageDialog(null,"DATOS MODIFICADOS");
           .log(Level.SEVERE, null, ex);
 }
 cargar_datos();
-           // TODO add your handling code here:
+    
+
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
@@ -587,6 +762,7 @@ if (fila >= 0) {
     precio_venta.setText(t_datos2.getValueAt(fila, 4).toString());
     itbis.setText(t_datos2.getValueAt(fila, 5).toString());
     reorden.setText(t_datos2.getValueAt(fila, 6).toString());
+   
     if (factura_padre != null) {
         factura_padre.buscar_articulo.setText(codigo.getText());
         this.dispose();
@@ -616,6 +792,38 @@ if(itbis.getText().equals("")){
 reorden.requestFocus();// TODO add your handling code here:
     }//GEN-LAST:event_itbisActionPerformed
 
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+                                      
+    tipo_articulo ventana = new tipo_articulo();
+    ventana.setVisible(true);
+    ventana.setLocationRelativeTo(null);
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void v1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_v1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_v1ActionPerformed
+
+    private void v2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_v2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_v2ActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+
+
+    String informacion_combo = "";
+    informacion_combo = jComboBox1.getSelectedItem().toString();
+    String[] arrayInformacion_combo = informacion_combo.split("-");
+
+    id_tipo_articulo = arrayInformacion_combo[0];
+    descripcion1 = arrayInformacion_combo[1];
+
+    v1.setText(id_tipo_articulo);
+    v2.setText(descripcion1);
+
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
    
     public static void main(String args[]) {
        
@@ -637,6 +845,8 @@ reorden.requestFocus();// TODO add your handling code here:
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -645,12 +855,15 @@ reorden.requestFocus();// TODO add your handling code here:
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField precio_compra;
     private javax.swing.JTextField precio_venta;
     private javax.swing.JTextField reorden;
     private javax.swing.JTable t_datos2;
+    private javax.swing.JTextField v1;
+    private javax.swing.JTextField v2;
     // End of variables declaration//GEN-END:variables
 factura factura_padre = null;
     conectar cc= new conectar();
