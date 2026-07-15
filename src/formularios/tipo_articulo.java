@@ -28,6 +28,12 @@ public class tipo_articulo extends javax.swing.JFrame {
     buscar2.requestFocus();
     factura_padre = f;
 }
+    public tipo_articulo(registro_articulo2 r) {      
+    initComponents();
+    cargar_datos();
+    buscar2.requestFocus();
+    registro_padre = r;
+}
     // las funciones.
     void nuevo(){
         id_tipo_articulo.setText("");
@@ -255,7 +261,15 @@ void guardar(){
             new String [] {
                 "CODIGO", "DESCRIPCION"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tabla1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tabla1MouseClicked(evt);
@@ -396,16 +410,23 @@ buscar2.requestFocus();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void tabla1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabla1MouseClicked
-int fila = tabla1.getSelectedRow();
-if (fila >= 0) {
-    id_tipo_articulo.setText(tabla1.getValueAt(fila, 0).toString());
-    descripcion1.setText(tabla1.getValueAt(fila, 1).toString());
-    
-    if (factura_padre != null) {
-        factura_padre.buscar_articulo.setText(id_tipo_articulo.getText());
-        this.dispose();
-    }
-}        // TODO add your handling code here:
+                                  
+    int fila = tabla1.getSelectedRow();
+    if (fila >= 0) {
+        id_tipo_articulo.setText(tabla1.getValueAt(fila, 0).toString());
+        descripcion1.setText(tabla1.getValueAt(fila, 1).toString());
+        
+        if (factura_padre != null) {
+            factura_padre.buscar_articulo.setText(id_tipo_articulo.getText());
+            this.dispose();
+        }
+
+        if (registro_padre != null) {
+            registro_padre.setTipoArticulo(id_tipo_articulo.getText(), descripcion1.getText());   // CAMBIO
+            this.dispose();
+        }
+    }  
+
     }//GEN-LAST:event_tabla1MouseClicked
 
    
@@ -434,6 +455,7 @@ if (fila >= 0) {
     private javax.swing.JTable tabla1;
     // End of variables declaration//GEN-END:variables
 factura factura_padre = null;
+registro_articulo2 registro_padre = null;
     conectar cc= new conectar();
     Connection cn = cc.conexion();
 

@@ -26,6 +26,7 @@ public class cliente extends javax.swing.JFrame {
         nombre.setText("");
         apellido.setText("");
         sexo.setText("");
+       
         id_cliente.requestFocus();
     }
      void limpiar(){
@@ -33,6 +34,7 @@ public class cliente extends javax.swing.JFrame {
         nombre.setText("");
         apellido.setText("");
         sexo.setText("");
+       
         id_cliente.requestFocus();
         
     }
@@ -90,12 +92,14 @@ try {
         registros[1] = rs.getString("nombre");
         registros[2] = rs.getString("apellido");
         registros[3] = rs.getString("sexo");
+       
         
        
     }
   nombre.setText(registros[1]);
   apellido.setText(registros[2]);
   sexo.setText(registros[3]);
+  
  
   
 } catch (SQLException ex){
@@ -119,6 +123,7 @@ void filtrar1(String valor){
             registros[1] = rs.getString("nombre");
             registros[2] = rs.getString("apellido");
             registros[3] = rs.getString("sexo");
+            
             modelo2.addRow(registros);
         }
     } catch (SQLException ex) {
@@ -284,26 +289,28 @@ void filtrar1(String valor){
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, 365, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addContainerGap()
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel3)
+                                .addComponent(jLabel5)
+                                .addComponent(jLabel4)
+                                .addComponent(jLabel7))
+                            .addGap(18, 18, 18)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(id_cliente, javax.swing.GroupLayout.DEFAULT_SIZE, 271, Short.MAX_VALUE)
+                                .addComponent(nombre)
+                                .addComponent(apellido)
+                                .addComponent(sexo))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel3)
-                                            .addComponent(jLabel5)
-                                            .addComponent(jLabel4)
-                                            .addComponent(jLabel7))
-                                        .addGap(18, 18, 18)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(id_cliente, javax.swing.GroupLayout.DEFAULT_SIZE, 271, Short.MAX_VALUE)
-                                            .addComponent(nombre)
-                                            .addComponent(apellido)
-                                            .addComponent(sexo)))
                                     .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addComponent(jLabel6)
@@ -314,7 +321,7 @@ void filtrar1(String valor){
                             .addComponent(modificar, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 741, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(18, Short.MAX_VALUE))
+                .addGap(0, 28, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -343,7 +350,7 @@ void filtrar1(String valor){
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel5)
                             .addComponent(sexo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
+                        .addGap(31, 31, 31)
                         .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButton3)
@@ -361,7 +368,7 @@ void filtrar1(String valor){
                         .addComponent(jButton6))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 513, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 20, Short.MAX_VALUE))))
+                        .addGap(0, 13, Short.MAX_VALUE))))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -369,14 +376,14 @@ void filtrar1(String valor){
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 30, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 20, Short.MAX_VALUE))
         );
 
         pack();
@@ -415,7 +422,8 @@ if(sexo.getText().equals("")){
         JOptionPane.showMessageDialog(null,"EL SEXO ESTA EN BLANCO");
         sexo.requestFocus();
         return;
-}         // TODO add your handling code here:
+}         
+
     }//GEN-LAST:event_sexoActionPerformed
 
     private void buscar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscar1ActionPerformed
@@ -443,6 +451,7 @@ if(sexo.getText().equals("")){
 sexo.requestFocus();
 return;
 }
+
 try {
     java.sql.Statement st = cn.createStatement();
     java.sql.ResultSet rs = st.executeQuery("SELECT id_cliente FROM cliente WHERE id_cliente='"+id_cliente.getText()+"'");
@@ -483,7 +492,7 @@ this.dispose();        // TODO add your handling code here:
 
     private void modificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modificarActionPerformed
 try {
-    PreparedStatement psu = cn.prepareStatement("UPDATE cliente SET nombre='"+nombre.getText()+"',apellido='"+apellido.getText()+"',sexo='"+sexo.getText()+"' where id_cliente='"+id_cliente.getText()+"'");
+    PreparedStatement psu = cn.prepareStatement("UPDATE cliente SET nombre='"+nombre.getText()+"',apellido='"+apellido.getText()+"',sexo='"+sexo.getText()+"',sueldo='"+"' where id_cliente='"+id_cliente.getText()+"'");
     
     psu.executeUpdate();
 JOptionPane.showMessageDialog(null,"DATOS MODIFICADOS");
@@ -501,6 +510,7 @@ int fila = t_tabla1.getSelectedRow();
         nombre.setText(t_tabla1.getValueAt(fila, 1).toString());
         apellido.setText(t_tabla1.getValueAt(fila, 2).toString());
         sexo.setText(t_tabla1.getValueAt(fila, 3).toString());
+        
     }
 
     if (fila >= 0 && factura.id_cliente != null) {
@@ -530,7 +540,7 @@ filtrar1(buscar1.getText());         // TODO add your handling code here:
         nombre.requestFocus();
         return;
     }
-      // TODO add your handling code here:
+      
     }//GEN-LAST:event_jButton4ActionPerformed
 
     /**

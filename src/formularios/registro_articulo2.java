@@ -189,7 +189,17 @@ void guardar(){
         JOptionPane.showMessageDialog(null,ex);
     }
 }
-    
+     javax.swing.JTextField getV1(){
+    return v1;
+}
+ javax.swing.JTextField getV2(){
+    return v2;
+}
+ public void setTipoArticulo(String id, String descripcion){    
+    v1.setText(id);
+    v2.setText(descripcion);
+    jComboBox1.setSelectedItem(id + "-" + descripcion);
+}
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -298,9 +308,19 @@ void guardar(){
             }
         });
 
+        v1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                v1MouseClicked(evt);
+            }
+        });
         v1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 v1ActionPerformed(evt);
+            }
+        });
+        v1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                v1KeyPressed(evt);
             }
         });
 
@@ -794,10 +814,9 @@ reorden.requestFocus();// TODO add your handling code here:
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
                                       
-    tipo_articulo ventana = new tipo_articulo();
+   tipo_articulo ventana = new tipo_articulo(this);
     ventana.setVisible(true);
     ventana.setLocationRelativeTo(null);
-        // TODO add your handling code here:
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void v1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_v1ActionPerformed
@@ -823,6 +842,14 @@ reorden.requestFocus();// TODO add your handling code here:
 
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void v1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_v1KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_v1KeyPressed
+
+    private void v1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_v1MouseClicked
+     // TODO add your handling code here:
+    }//GEN-LAST:event_v1MouseClicked
 
    
     public static void main(String args[]) {
