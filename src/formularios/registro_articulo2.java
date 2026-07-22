@@ -250,6 +250,7 @@ void guardar(){
             }
         });
 
+        jLabel1.setForeground(new java.awt.Color(0, 153, 153));
         jLabel1.setText("CODIGO");
 
         precio_venta.addActionListener(new java.awt.event.ActionListener() {
@@ -258,6 +259,7 @@ void guardar(){
             }
         });
 
+        jLabel2.setForeground(new java.awt.Color(0, 153, 153));
         jLabel2.setText("PRECIO_VENTA");
 
         reorden.addActionListener(new java.awt.event.ActionListener() {
@@ -266,6 +268,7 @@ void guardar(){
             }
         });
 
+        jLabel3.setForeground(new java.awt.Color(0, 153, 153));
         jLabel3.setText("REORDEN");
 
         cantidad.addActionListener(new java.awt.event.ActionListener() {
@@ -274,6 +277,7 @@ void guardar(){
             }
         });
 
+        jLabel4.setForeground(new java.awt.Color(0, 153, 153));
         jLabel4.setText("DESCRIPCION");
 
         descripcion.addActionListener(new java.awt.event.ActionListener() {
@@ -282,6 +286,7 @@ void guardar(){
             }
         });
 
+        jLabel5.setForeground(new java.awt.Color(0, 153, 153));
         jLabel5.setText("PRECIO_COMPRA");
 
         precio_compra.addActionListener(new java.awt.event.ActionListener() {
@@ -290,6 +295,7 @@ void guardar(){
             }
         });
 
+        jLabel6.setForeground(new java.awt.Color(0, 153, 153));
         jLabel6.setText("CANTIDAD");
 
         itbis.addActionListener(new java.awt.event.ActionListener() {
@@ -298,10 +304,13 @@ void guardar(){
             }
         });
 
+        jLabel8.setForeground(new java.awt.Color(0, 153, 153));
         jLabel8.setText("ITBIS");
 
+        jLabel9.setForeground(new java.awt.Color(0, 153, 153));
         jLabel9.setText("TIPO ARTICULO");
 
+        jComboBox1.setBackground(new java.awt.Color(0, 153, 153));
         jComboBox1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jComboBox1ActionPerformed(evt);
@@ -330,6 +339,7 @@ void guardar(){
             }
         });
 
+        jButton6.setBackground(new java.awt.Color(0, 153, 153));
         jButton6.setText("TIPO DE ARTICULO");
         jButton6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -425,6 +435,7 @@ void guardar(){
                 .addContainerGap(60, Short.MAX_VALUE))
         );
 
+        t_datos2.setForeground(new java.awt.Color(0, 153, 153));
         t_datos2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -466,6 +477,7 @@ void guardar(){
             t_datos2.getColumnModel().getColumn(7).setMaxWidth(150);
         }
 
+        jLabel7.setForeground(new java.awt.Color(0, 153, 153));
         jLabel7.setText("BUSCAR");
 
         buscar.addActionListener(new java.awt.event.ActionListener() {
@@ -479,6 +491,7 @@ void guardar(){
             }
         });
 
+        jButton1.setBackground(new java.awt.Color(0, 153, 153));
         jButton1.setText("GRABAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -486,6 +499,7 @@ void guardar(){
             }
         });
 
+        jButton2.setBackground(new java.awt.Color(0, 153, 153));
         jButton2.setText("LIMPIAR");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -493,6 +507,7 @@ void guardar(){
             }
         });
 
+        jButton3.setBackground(new java.awt.Color(0, 153, 153));
         jButton3.setText("SALIR");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -500,6 +515,7 @@ void guardar(){
             }
         });
 
+        jButton4.setBackground(new java.awt.Color(0, 153, 153));
         jButton4.setText("MODIFICAR");
         jButton4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -507,6 +523,7 @@ void guardar(){
             }
         });
 
+        jButton5.setBackground(new java.awt.Color(0, 153, 153));
         jButton5.setText("ELIMINAR");
         jButton5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

@@ -155,6 +155,7 @@ void guardar(){
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("REGISTRO DE ARTICULO");
+        setBackground(new java.awt.Color(204, 204, 204));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowActivated(java.awt.event.WindowEvent evt) {
                 formWindowActivated(evt);
@@ -169,8 +170,10 @@ void guardar(){
             }
         });
 
+        jLabel1.setForeground(new java.awt.Color(0, 153, 153));
         jLabel1.setText("ID NCF");
 
+        jLabel4.setForeground(new java.awt.Color(0, 153, 153));
         jLabel4.setText("DESCRIPCION");
 
         des_ncf.addActionListener(new java.awt.event.ActionListener() {
@@ -208,6 +211,7 @@ void guardar(){
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jLabel7.setForeground(new java.awt.Color(0, 153, 153));
         jLabel7.setText("BUSCAR NCF");
 
         buscar2.addActionListener(new java.awt.event.ActionListener() {
@@ -223,6 +227,7 @@ void guardar(){
 
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("TIPOS NCF"));
 
+        jButton3.setBackground(new java.awt.Color(0, 153, 153));
         jButton3.setText("SALIR");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -230,6 +235,7 @@ void guardar(){
             }
         });
 
+        jButton4.setBackground(new java.awt.Color(0, 153, 153));
         jButton4.setText("MODIFICAR");
         jButton4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -237,6 +243,7 @@ void guardar(){
             }
         });
 
+        tabla5.setBackground(new java.awt.Color(0, 153, 153));
         tabla5.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -266,6 +273,7 @@ void guardar(){
             tabla5.getColumnModel().getColumn(1).setMaxWidth(300);
         }
 
+        jButton1.setBackground(new java.awt.Color(0, 153, 153));
         jButton1.setText("GUARDAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -273,6 +281,7 @@ void guardar(){
             }
         });
 
+        jButton2.setBackground(new java.awt.Color(0, 153, 153));
         jButton2.setText("LIMPIAR");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

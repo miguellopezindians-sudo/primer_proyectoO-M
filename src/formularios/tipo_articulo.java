@@ -174,8 +174,10 @@ void guardar(){
             }
         });
 
+        jLabel1.setForeground(new java.awt.Color(0, 153, 153));
         jLabel1.setText("ID TIPO ARTICULO");
 
+        jLabel4.setForeground(new java.awt.Color(0, 153, 153));
         jLabel4.setText("DESCRIPCION");
 
         descripcion1.addActionListener(new java.awt.event.ActionListener() {
@@ -213,6 +215,7 @@ void guardar(){
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jLabel7.setForeground(new java.awt.Color(0, 153, 153));
         jLabel7.setText("BUSCAR EL TIPO DE ARTICULO POR CODIGO Y TIPO");
 
         buscar2.addActionListener(new java.awt.event.ActionListener() {
@@ -226,6 +229,7 @@ void guardar(){
             }
         });
 
+        jButton1.setBackground(new java.awt.Color(0, 153, 153));
         jButton1.setText("GUARDAR");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -233,6 +237,7 @@ void guardar(){
             }
         });
 
+        jButton2.setBackground(new java.awt.Color(0, 153, 153));
         jButton2.setText("LIMPIAR");
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -240,6 +245,7 @@ void guardar(){
             }
         });
 
+        jButton3.setBackground(new java.awt.Color(0, 153, 153));
         jButton3.setText("SALIR");
         jButton3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -247,6 +253,7 @@ void guardar(){
             }
         });
 
+        jButton4.setBackground(new java.awt.Color(0, 153, 153));
         jButton4.setText("MODIFICAR");
         jButton4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -254,6 +261,7 @@ void guardar(){
             }
         });
 
+        tabla1.setForeground(new java.awt.Color(0, 153, 153));
         tabla1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
