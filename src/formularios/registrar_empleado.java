@@ -551,7 +551,33 @@ this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void modificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modificarActionPerformed
-try {
+if(nombre2.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NOMBRE ESTA EN BLANCO");
+    nombre2.requestFocus();
+    return;
+}
+if(apellido2.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL APELLIDO ESTA EN BLANCO");
+    apellido2.requestFocus();
+    return;
+}
+if(sexo2.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL SEXO ESTA EN BLANCO");
+    sexo2.requestFocus();
+    return;
+}
+if(sueldo2.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL SUELDO ESTA EN BLANCO");
+    sueldo2.requestFocus();
+    return;
+}
+if(cargo2.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL CARGO ESTA EN BLANCO");
+    cargo2.requestFocus();
+    return;
+}
+
+        try {
     PreparedStatement psu = cn.prepareStatement("UPDATE registrar_empleado SET nombre2='"+nombre2.getText()+"',apellido2='"+apellido2.getText()+"',sexo2='"+sexo2.getText()+"',sueldo2='"+sueldo2.getText()+"',cargo2='"+cargo2.getText()+"' where id_empleado2='"+id_empleado2.getText()+"'");
     
     psu.executeUpdate();

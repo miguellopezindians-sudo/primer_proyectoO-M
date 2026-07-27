@@ -33,6 +33,8 @@ public class nomina_empleado extends javax.swing.JFrame {
         seguro.setText("");
         afp.setText("");
         consumo.setText("");
+        t_deduccion.setText("");
+        s_neto.setText("");
         id_empleado.requestFocus();
     }
      void limpiar(){
@@ -82,7 +84,7 @@ void llenar_nomina(){
     limpiar();
     id_empleado.requestFocus();
 }
-/*void guardar2(){
+void guardar2(){
     
     try {
     String sql225="";
@@ -103,7 +105,7 @@ void iniciar_datos2(){
 DefaultTableModel modelo2 = (DefaultTableModel)t_tabla1.getModel();
 modelo2.getDataVector().clear();
 
-String[] registros = new String[10];
+String[] registros = new String[11];
 String sql = "SELECT id_empleado,nombre1,apellido1,sexo1,sueldo,cargo,seguro,afp,consumo FROM nomina_empleado";
 
 try {
@@ -121,40 +123,23 @@ try {
         registros[7] = rs.getString("afp");
         registros[8] = rs.getString("consumo");
         
+        float t_deduccion3 = Float.parseFloat(registros[6]) + Float.parseFloat(registros[7]) + Float.parseFloat(registros[8]);
+        float s_neto3 = Float.parseFloat(registros[4]) - t_deduccion3;
+        registros[9] = String.valueOf(t_deduccion3);
+        registros[10] = String.valueOf(s_neto3);
+        
         modelo2.addRow(registros);
     }
     t_tabla1.setModel(modelo2);
 } catch (SQLException ex) {
     JOptionPane.showMessageDialog(null,ex);
 }
-    }*/
-void guardar_factura2() {
-  
-     
-            try {
-                String sql2 = "";
-                sql2 = "INSERT INTO nomina_articulo(id_empleado,nombre1,apellido1,sexo1,sueldo,cargo,seguro,afp,consumo"
-                + ")VALUES('" + id_empleado.getText() + "','" + nombre1+ "',now(),'" + apellido1+ "','" + sexo1+ "','" + sueldo+ "','" + cargo.getText() + "','" +seguro.getText()+"','" + afp.getText() + "','" +consumo.getText()+ "')";
-                PreparedStatement psz2 = cn.prepareStatement(sql2);
+    }
 
-                int n;
-                n = psz2.executeUpdate();
-                if (n > 0) {
-
-                }
-            } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, ex);
-            }
-        
-       
-    
-}
 void grabar_detalle2(){
     for (int i = 0; i < t_tabla1.getRowCount(); i++) {
         try {
-            String sql225 = "INSERT INTO nomina_empleado(id_empleado,nombre1,apellido1, " +
-                    "sexo1,sueldo,cargo,seguro,afp,consumo) VALUES(" +
-                    "'" + id_empleado.getText() + "', " +           
+            String sql225 = "INSERT INTO nomina_empleado(id_empleado,nombre1,apellido1,sexo1,sueldo,cargo,seguro,afp,consumo,t_deduccion,s_neto) VALUES(" +
                     "'" + t_tabla1.getValueAt(i, 0).toString() + "', " +
                     "'" + t_tabla1.getValueAt(i, 1).toString() + "', " +
                     "'" + t_tabla1.getValueAt(i, 2).toString() + "', " +
@@ -163,15 +148,12 @@ void grabar_detalle2(){
                     "'" + t_tabla1.getValueAt(i, 5).toString() + "', " +
                     "'" + t_tabla1.getValueAt(i, 6).toString() + "', " +
                     "'" + t_tabla1.getValueAt(i, 7).toString() + "', " +
-                    "'" + t_tabla1.getValueAt(i, 8).toString() + "')";
-                           
+                    "'" + t_tabla1.getValueAt(i, 8).toString() + "', " +
+                    "'" + t_tabla1.getValueAt(i, 9).toString() + "', " +
+                    "'" + t_tabla1.getValueAt(i, 10).toString() + "')";
 
             PreparedStatement psz2 = cn.prepareStatement(sql225);
-            
-            int n;
-            n = psz2.executeUpdate();
-            if (n > 0) {
-            }
+            int n = psz2.executeUpdate();
 
         } catch(SQLException ex){
             JOptionPane.showMessageDialog(null, ex);
@@ -206,8 +188,8 @@ void sumar_nomina(){
 
 void buscar1(){
 
-String[] registros = new String[10];
-String sql = "SELECT id_empleado,nombre1,apellido1,sexo1,sueldo,cargo,seguro,afp,consumo FROM nomina_empleado where id_empleado='"+id_empleado.getText()+"'";
+String[] registros = new String[12];
+String sql = "SELECT id_empleado,nombre1,apellido1,sexo1,sueldo,cargo,seguro,afp,consumo,t_deduccion,s_neto FROM nomina_empleado where id_empleado='"+id_empleado.getText()+"'";
 try {
     Statement st = cn.createStatement();
     ResultSet rs = st.executeQuery(sql);
@@ -222,6 +204,8 @@ try {
          registros[6] = rs.getString("seguro");
          registros[7] = rs.getString("afp");
         registros[8] = rs.getString("consumo");
+        registros[9] = rs.getString("t_deduccion");
+              registros[10] = rs.getString("s_neto");
         
        
     }
@@ -244,8 +228,8 @@ void filtrar1(String valor){
     DefaultTableModel modelo2 = (DefaultTableModel)t_tabla1.getModel();
     modelo2.setRowCount(0);
 
-    String[] registros = new String[10];
-    String sql = "SELECT id_empleado,nombre1,apellido1,sexo1,sueldo,cargo,seguro,afp,consumo FROM nomina_empleado WHERE UPPER(id_empleado) LIKE UPPER('%"+valor+"%') OR UPPER(nombre1) LIKE UPPER('%"+valor+"%')";
+    String[] registros = new String[12];
+    String sql = "SELECT id_empleado,nombre1,apellido1,sexo1,sueldo,cargo,seguro,afp,consumo,t_deduccion,s_neto FROM nomina_empleado WHERE UPPER(id_empleado) LIKE UPPER('%"+valor+"%') OR UPPER(nombre1) LIKE UPPER('%"+valor+"%')";
 
     try {
         Statement st = cn.createStatement();
@@ -261,6 +245,8 @@ void filtrar1(String valor){
               registros[6] = rs.getString("seguro");
              registros[7] = rs.getString("afp");
               registros[8] = rs.getString("consumo");
+              registros[9] = rs.getString("t_deduccion");
+              registros[10] = rs.getString("s_neto");
             modelo2.addRow(registros);
         }
     } catch (SQLException ex) {
@@ -282,7 +268,6 @@ void filtrar1(String valor){
         jButton3 = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         buscar1 = new javax.swing.JTextField();
-        jButton4 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         t_tabla1 = new javax.swing.JTable();
@@ -302,6 +287,8 @@ void filtrar1(String valor){
         t_deduccion = new javax.swing.JTextField();
         s_neto = new javax.swing.JTextField();
         jButton5 = new javax.swing.JButton();
+        jButton7 = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -362,14 +349,6 @@ void filtrar1(String valor){
         buscar1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 buscar1KeyReleased(evt);
-            }
-        });
-
-        jButton4.setBackground(new java.awt.Color(0, 153, 153));
-        jButton4.setText("ACTUALIZAR DATOS");
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
             }
         });
 
@@ -498,6 +477,22 @@ void filtrar1(String valor){
             }
         });
 
+        jButton7.setBackground(new java.awt.Color(0, 153, 153));
+        jButton7.setText("MODIFICAR NOMINA");
+        jButton7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton7ActionPerformed(evt);
+            }
+        });
+
+        jButton8.setBackground(new java.awt.Color(0, 153, 153));
+        jButton8.setText("ELIMINAR NOMINA");
+        jButton8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton8ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -531,9 +526,12 @@ void filtrar1(String valor){
                     .addComponent(jLabel11)
                     .addComponent(jLabel12)
                     .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(4, 4, 4)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(36, 36, 36)
@@ -616,12 +614,14 @@ void filtrar1(String valor){
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel12)
                     .addComponent(consumo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(168, 168, 168)
+                .addGap(206, 206, 206)
                 .addComponent(jButton3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton4)
                 .addGap(18, 18, 18)
                 .addComponent(jButton6)
+                .addGap(18, 18, 18)
+                .addComponent(jButton7)
+                .addGap(18, 18, 18)
+                .addComponent(jButton8)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -636,8 +636,8 @@ void filtrar1(String valor){
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 30, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 752, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -693,16 +693,26 @@ this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void t_tabla1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_t_tabla1MouseClicked
-
+ int fila = t_tabla1.getSelectedRow();
+        if (fila >= 0) {
+        id_empleado.setText(t_tabla1.getValueAt(fila, 0).toString());
+        nombre1.setText(t_tabla1.getValueAt(fila, 1).toString());
+        apellido1.setText(t_tabla1.getValueAt(fila, 2).toString());
+        sexo1.setText(t_tabla1.getValueAt(fila, 3).toString());
+        sueldo.setText(t_tabla1.getValueAt(fila, 4).toString());
+        cargo.setText(t_tabla1.getValueAt(fila, 5).toString());
+        seguro.setText(t_tabla1.getValueAt(fila, 6).toString());
+        afp.setText(t_tabla1.getValueAt(fila, 7).toString());
+        consumo.setText(t_tabla1.getValueAt(fila, 8).toString());
+        t_deduccion.setText(t_tabla1.getValueAt(fila, 9).toString());
+        s_neto.setText(t_tabla1.getValueAt(fila, 10).toString());
+        
+    }
     }//GEN-LAST:event_t_tabla1MouseClicked
 
     private void buscar1KeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_buscar1KeyReleased
-//filtrar1(buscar1.getText());         // TODO add your handling code here:
+filtrar1(buscar1.getText());         // TODO add your handling code here:
     }//GEN-LAST:event_buscar1KeyReleased
-
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-
-    }//GEN-LAST:event_jButton4ActionPerformed
 
     private void sueldoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sueldoActionPerformed
 if(sueldo.getText().equals("")){
@@ -760,86 +770,13 @@ if(consumo.getText().equals("")){
     }//GEN-LAST:event_s_netoActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-guardar_factura2();
-grabar_detalle2();
- 
-        
-        
-    
-   
-    try {
-        PreparedStatement psU = cn.prepareStatement("UPDATE contador SET id_empleado=id_empleado+1");
-        psU.executeUpdate();
-      
-        
-    } catch (SQLException ex) {
-        Logger.getLogger(factura.class.getName()).log(Level.SEVERE, null, ex);
-    }
-    
-        
-      JOptionPane.showMessageDialog(null,"GUARDADO CON EXITO");
-      this.dispose();
-      new factura().setVisible(true);/*if(id_empleado.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL ID EMPLEADO ESTA EN BLANCO");
-id_empleado.requestFocus();
-return;
-}
-if(nombre1.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL NOMBRE ESTA EN BLANCO");
-nombre1.requestFocus();
-return;
-}
-if(apellido1.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL APELLIDO ESTA EN BLANCO");
-apellido1.requestFocus();
-return;
-}
-if(sexo1.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL SEXO ESTA EN BLANCO");
-sexo1.requestFocus();
-return;
-}
-if(sueldo.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL SUELDO ESTA EN BLANCO");
-sueldo.requestFocus();
-return;
-}
-if(cargo.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL CARGO ESTA EN BLANCO");
-cargo.requestFocus();
-return;
-}
-if(seguro.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL SEGURO ESTA EN BLANCO");
-seguro.requestFocus();
-return;
-}
-if(afp.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL AFP ESTA EN BLANCO");
-afp.requestFocus();
-return;
-}
-if(consumo.getText().equals("")){
-    JOptionPane.showMessageDialog(null,"EL CONSUMO ESTA EN BLANCO");
-consumo.requestFocus();
-return;
-}
+                                       
 
-try {
-    java.sql.Statement st = cn.createStatement();
-    java.sql.ResultSet rs = st.executeQuery("SELECT id_empleado FROM nomina_empleado WHERE id_empleado='"+id_empleado.getText()+"'");
-    if(rs.next()){
-        JOptionPane.showMessageDialog(null,"ESE CODIGO YA EXISTE");
-        id_empleado.requestFocus();
-        return;
-    }
-} catch(SQLException ex){
-    JOptionPane.showMessageDialog(null,ex);
-}
-guardar2();
-iniciar_datos2();                                         
-   
-   */
+    
+        grabar_detalle2();
+      JOptionPane.showMessageDialog(null,"GUARDADO CON EXITO");
+      iniciar_datos2();
+    
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void id_empleadoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_id_empleadoMouseClicked
@@ -847,6 +784,73 @@ iniciar_datos2();
     f.setVisible(true);
           // TODO add your handling code here:
     }//GEN-LAST:event_id_empleadoMouseClicked
+
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+if(nombre1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NOMBRE ESTA EN BLANCO");
+    nombre1.requestFocus();
+    return;
+}
+if(apellido1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL APELLIDO ESTA EN BLANCO");
+    apellido1.requestFocus();
+    return;
+}
+if(sexo1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL SEXO ESTA EN BLANCO");
+    sexo1.requestFocus();
+    return;
+}
+if(sueldo.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL SUELDO ESTA EN BLANCO");
+    sueldo.requestFocus();
+    return;
+}
+if(cargo.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL CARGO ESTA EN BLANCO");
+    cargo.requestFocus();
+    return;
+}
+if(seguro.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL SEGURO ESTA EN BLANCO");
+    seguro.requestFocus();
+    return;
+}
+if(afp.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL AFP ESTA EN BLANCO");
+    afp.requestFocus();
+    return;
+}
+if(consumo.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL CONSUMO ESTA EN BLANCO");
+    consumo.requestFocus();
+    return;
+}
+        try {
+    PreparedStatement psu = cn.prepareStatement("UPDATE nomina_empleado SET nombre1='"+nombre1.getText()+"',apellido1='"+apellido1.getText()+"',sexo1='"+sexo1.getText()+"',sueldo='"+sueldo.getText()+"',cargo='"+cargo.getText()+"',seguro='"+seguro.getText()+"',afp='"+afp.getText()+"',consumo='"+consumo.getText()+"' where id_empleado='"+id_empleado.getText()+"'");
+    
+    psu.executeUpdate();
+JOptionPane.showMessageDialog(null,"DATOS MODIFICADOS");
+} catch (SQLException ex) {
+    Logger.getLogger(nomina_empleado.class.getName())
+          .log(Level.SEVERE, null, ex);
+}     
+iniciar_datos2();        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+try {
+    PreparedStatement psu = cn.prepareStatement("DELETE from nomina_empleado where id_empleado='"+id_empleado.getText()+"'");
+    
+    psu.executeUpdate();
+JOptionPane.showMessageDialog(null,"DATOS ELIMINADOS");
+} catch (SQLException ex) {
+    Logger.getLogger(registrar_empleado.class.getName())
+          .log(Level.SEVERE, null, ex);
+}
+
+ eliminar();        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton8ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -894,9 +898,10 @@ iniciar_datos2();
     private javax.swing.JTextField consumo;
     public static javax.swing.JTextField id_empleado;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
+    private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

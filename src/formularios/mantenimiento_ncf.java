@@ -422,6 +422,11 @@ buscar2.requestFocus();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+if(des_ncf.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"LA DESCRIPCION ESTA EN BLANCO");
+    des_ncf.requestFocus();
+    return;
+}
 
         try {
             PreparedStatement psu = cn.prepareStatement("UPDATE tipo_ncf SET des_ncf='"+des_ncf.getText()+"' where id_ncf='"+id_ncf.getText()+"'");

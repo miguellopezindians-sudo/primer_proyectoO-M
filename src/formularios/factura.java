@@ -65,6 +65,24 @@ public class factura extends javax.swing.JFrame {
        
     
 }
+    void combo_subir_ncf() {
+    int contador = 0;
+    int i = 0;
+
+    jComboBox2.removeAllItems();
+    try {
+        conectar cc = new conectar();
+        Connection cn = cc.conexion();
+        Statement sq = cn.createStatement();
+        ResultSet rq = sq.executeQuery("select id_ncf,des_ncf from tipo_ncf order by id_ncf desc");
+        while (rq.next()) {
+            jComboBox2.addItem(rq.getString("des_ncf"));
+        }
+        cn.close();
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(null, ex);
+    }
+}
     void imprimir() {
     DecimalFormat formateador = new DecimalFormat("#,###,###,###.##");
     ArrayList lista = new ArrayList();
@@ -949,9 +967,23 @@ new cliente().setVisible(true);        // TODO add your handling code here:
     }//GEN-LAST:event_descripcionActionPerformed
 
     private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox2ActionPerformed
+/*try {
+    conectar cc = new conectar();
+    Connection cn = cc.conexion();
+    Statement sq = cn.createStatement();
+    ResultSet rq = sq.executeQuery("select id_ncf from tipo_ncf "
+            + " where des_ncf= '" + jComboBox2.getSelectedItem() + "'");
+    rq.next();
+    id_fiscal = (String.valueOf(rq.getString("id_ncf")));
+    nom_cliente1.setText(id_fiscal);
+    cn.close();
+} catch (SQLException ex) {
+    JOptionPane.showMessageDialog(null, ex);
+}
 
+//codigo_articulo.requestFocus();
 
-        // TODO add your handling code here:
+  */      // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox2ActionPerformed
 
     private void nom_cliente1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nom_cliente1ActionPerformed
@@ -1020,4 +1052,5 @@ String reorden5="",precio_compra5="",itbis5="";
     Connection cn = cc.conexion();
     String tipo_factura="";
      String total_itbis2="",sub_total23="", total_general2="";
+     String num_usuario = "", id_fiscal = "";
 }

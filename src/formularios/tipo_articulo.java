@@ -403,6 +403,11 @@ buscar2.requestFocus();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+if(descripcion1.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"LA DESCRIPCION ESTA EN BLANCO");
+    descripcion1.requestFocus();
+    return;
+}
 
         try {
             PreparedStatement psu = cn.prepareStatement("UPDATE tipo_articulo SET descripcion1='"+descripcion1.getText()+"' where id_tipo_articulo='"+id_tipo_articulo.getText()+"'");

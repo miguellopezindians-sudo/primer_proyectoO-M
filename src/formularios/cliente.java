@@ -480,7 +480,23 @@ this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void modificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modificarActionPerformed
-try {
+if(nombre.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL NOMBRE ESTA EN BLANCO");
+    nombre.requestFocus();
+    return;
+}
+if(apellido.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL APELLIDO ESTA EN BLANCO");
+    apellido.requestFocus();
+    return;
+}
+if(sexo.getText().equals("")){
+    JOptionPane.showMessageDialog(null,"EL SEXO ESTA EN BLANCO");
+    sexo.requestFocus();
+    return;
+}
+
+        try {
     PreparedStatement psu = cn.prepareStatement("UPDATE cliente SET nombre='"+nombre.getText()+"',apellido='"+apellido.getText()+"',sexo='"+sexo.getText()+"',sueldo='"+"' where id_cliente='"+id_cliente.getText()+"'");
     
     psu.executeUpdate();
