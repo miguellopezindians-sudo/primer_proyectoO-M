@@ -1,29 +1,240 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE jasperReport PUBLIC "-//JasperReports//DTD JasperReport//EN" "http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
-
-<jasperReport name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
-    <background>
-        <band/>
-    </background>
-    <title>
-        <band height="79"/>
-    </title>
-    <pageHeader>
-        <band height="35"/>
-    </pageHeader>
-    <columnHeader>
-        <band height="61"/>
-    </columnHeader>
-    <detail>
-        <band height="125"/>
-    </detail>
-    <columnFooter>
-        <band height="45"/>
-    </columnFooter>
-    <pageFooter>
-        <band height="54"/>
-    </pageFooter>
-    <summary>
-        <band height="42"/>
-    </summary>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b24edf89-1872-4474-b346-c6ac283f40bf">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="empresa" class="java.lang.String"/>
+	<parameter name="num_factura" class="java.lang.String"/>
+	<parameter name="sub_total" class="java.lang.String"/>
+	<parameter name="itbis" class="java.lang.String"/>
+	<parameter name="total" class="java.lang.String"/>
+	<parameter name="rnc" class="java.lang.String"/>
+	<parameter name="id_factura" class="java.lang.String"/>
+	<parameter name="id_cliente" class="java.lang.String"/>
+	<parameter name="parameter1" class="java.lang.String"/>
+	<parameter name="nom_cliente" class="java.lang.String"/>
+	<parameter name="tipo_factura" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="precio" class="java.lang.String"/>
+	<field name="itbis" class="java.lang.String"/>
+	<field name="sub_total" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="98" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="554" height="32" uuid="c588facb-aaee-43a3-9b22-920ea27874b3"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{empresa}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="46" y="32" width="100" height="20" uuid="fa02f204-bddb-4fbd-8669-1676f3a249fe"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="72" width="555" height="1" uuid="311178d6-409d-4e71-8677-f98d60681c7b"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="53" width="32" height="19" uuid="1b5adb2c-f12b-474b-a331-dba62e5e7e32"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RNC:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="73" width="46" height="20" uuid="a9038850-70b7-43a6-b9bb-ac3d06802c04"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="93" width="555" height="1" uuid="adb66eae-668e-42dc-8809-693f764d8bd0"/>
+			</line>
+			<staticText>
+				<reportElement x="385" y="74" width="57" height="20" uuid="5c3a5a1b-b2f0-4306-86bf-e70fb02d8587"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Factura:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="454" y="0" width="100" height="20" uuid="f4f0e0b4-c6ed-4c14-b343-7404a529c15e"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{id_factura}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="375" y="0" width="71" height="20" uuid="1e121f91-ad20-4859-b038-6c6caf003a1f"/>
+				<textElement>
+					<font size="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[FACTURA#]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="56" y="74" width="100" height="20" uuid="0d34c20e-18c6-4f28-8b7e-e52a9e7da882"/>
+				<textFieldExpression><![CDATA[$P{nom_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="32" width="46" height="20" uuid="25ca1907-bbee-47c9-9067-fbd68f214dc5"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="32" y="53" width="100" height="20" uuid="b74760bd-5ecd-4374-bfcf-755bbaa7d20e"/>
+				<textElement>
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{rnc}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="400" y="52" width="42" height="20" uuid="669a4031-d82f-4407-a6b7-594b3f55b4f8"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NCF:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="446" y="74" width="87" height="18" uuid="82588dfd-8588-4f30-a6dd-d4a1db8dde73"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tipo_factura}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="68" height="20" uuid="93f84c6e-ce34-42fb-b6bc-b3d5843a747d"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CANTIDAD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="68" y="0" width="100" height="20" uuid="f5213394-0697-4b68-875e-b2b6da6dc6d5"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DESCRIPCION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="329" y="0" width="71" height="20" uuid="8ed4c631-d2a5-4fcc-8644-d308075ca881"/>
+				<textElement textAlignment="Right">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PRECIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="0" width="73" height="20" uuid="4db93bbd-bff3-42a8-9be5-3e0bae73e516"/>
+				<textElement textAlignment="Right">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ITBIS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="473" y="0" width="82" height="20" uuid="6f58d0fa-2ba3-4f1f-8d36-1289ce2863d3"/>
+				<textElement textAlignment="Right">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUB TOTAL]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="329" y="0" width="71" height="20" uuid="51ab2595-0d86-43d1-9b1a-93fd2b2c7c6e"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="0" width="68" height="20" uuid="c73072e8-fb4d-4c02-b635-42dc4ba55c96"/>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="68" y="0" width="250" height="20" uuid="1199c20a-6c8a-4a05-87e5-dcd1c00c7f09"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="473" y="0" width="82" height="20" uuid="bd3c7e9a-b9e0-4cd6-b797-cbc0ad0326a2"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{sub_total}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="400" y="0" width="73" height="20" uuid="0738aefe-bb26-4c4d-bb52-8a16cb7d81e7"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{itbis}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="67" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="6" width="555" height="1" uuid="e41eb8c4-4816-441d-a66d-c80900134807"/>
+			</line>
+			<textField>
+				<reportElement x="473" y="7" width="81" height="20" uuid="db216301-70cc-4275-aed1-259190e919b9"/>
+				<textElement>
+					<font size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sub_total}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="473" y="27" width="82" height="20" uuid="989feeb6-dbbf-47ef-8827-f7cff6d8f0ab"/>
+				<textElement>
+					<font size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{itbis}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="473" y="47" width="82" height="20" uuid="29209489-e2c7-4cc3-8d1f-90bb2b0ac930"/>
+				<textElement>
+					<font size="14" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{total}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="385" y="7" width="70" height="20" uuid="6a4857ce-a359-47e3-91c2-4e6bd3312121"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUB TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="47" width="55" height="20" uuid="cfc652a5-ab17-4035-9fd9-dc666620eadb"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="396" y="27" width="59" height="20" uuid="b68e538f-9621-46d2-b6a2-2b6e874a44bc"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ITBIS]]></text>
+			</staticText>
+		</band>
+	</summary>
 </jasperReport>

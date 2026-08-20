@@ -34,11 +34,15 @@ public class factura extends javax.swing.JFrame {
     
     public factura() {
         initComponents();
+        rnc.setText("130543219");
+        rnc.setEditable(false);
+        
       //  cargar_datos();
       buscar_articulo.getText();
       subir_num_factura();
       factura_contado.setSelected(true);
         cargar_ncf(); 
+        
     }
     public void setNcf(String id, String descripcion){        
     nom_cliente1.setText(id);
@@ -84,36 +88,92 @@ public class factura extends javax.swing.JFrame {
     }
 }
     void imprimir() {
-    DecimalFormat formateador = new DecimalFormat("#,###,###,###.##");
+
     ArrayList lista = new ArrayList();
 
     for (int i = 0; i < tabla2.getRowCount(); i++) {
-        lista_articulo mortizar = new lista_articulo(tabla2.getValueAt(i, 2)+"",tabla2.getValueAt(i, 1)+"", 
-                tabla2.getValueAt(i, 4)+"",tabla2.getValueAt(i, 5)+"",tabla2.getValueAt(i, 6)+"");
-                lista.add(mortizar);
+
+        lista_articulo mortizar = new lista_articulo(
+                tabla2.getValueAt(i, 2) + "",
+                tabla2.getValueAt(i, 1) + "",
+                tabla2.getValueAt(i, 4) + "",
+                tabla2.getValueAt(i, 5) + "",
+                tabla2.getValueAt(i, 6) + ""
+        );
+
+        lista.add(mortizar);
     }
 
-    JasperReport jr = null;
     try {
-        jr = (JasperReport) JRLoader.loadObjectFromFile("src/reporte/imprimir_factura.jasper");
 
-        HashMap parametro = new HashMap();
-        parametro.put("empresa", "EMPRESA DE PROGRAMACION");
+        // OBTENER DATOS
+        String nombreCliente = nom_cliente.getText().trim();
+        String numeroFactura = id_factura.getText().trim();
+
+        // VERIFICAR CLIENTE
+        if (nombreCliente.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "EL NOMBRE DEL CLIENTE ESTA VACIO"
+            );
+            return;
+        }
+
         
-        parametro.put("num_factura", "000099");
+        if (factura_credito.isSelected()) {
+            tipo_factura = "A CREDITO";
+        }
+
+        if (factura_contado.isSelected()) {
+            tipo_factura = "A CONTADO";
+        }
+
+        
+        JasperReport jr = (JasperReport) JRLoader.loadObjectFromFile(
+                "src/reporte/imprimir_factura.jasper"
+        );
+
+        
+        HashMap parametro = new HashMap();
+
+        parametro.put("empresa", "EMPRESA DE PROGRAMACION DE MIGUEL LOPEZ");
+
+       
+        parametro.put("id_factura", numeroFactura);
+
+      
+        parametro.put("nom_cliente", nombreCliente);
+
+        
+        parametro.put("tipo_factura", tipo_factura);
+
+        
         parametro.put("sub_total", sub_total.getText());
         parametro.put("itbis", total_itbis.getText());
         parametro.put("total", total_general.getText());
-       
 
-        JasperPrint jp = JasperFillManager.fillReport(jr, parametro, new JRBeanCollectionDataSource(lista));
+        
+        parametro.put("rnc", rnc.getText());
 
+        
+        JasperPrint jp = JasperFillManager.fillReport(
+                jr,
+                parametro,
+                new JRBeanCollectionDataSource(lista)
+        );
+
+        
         JasperViewer jv = new JasperViewer(jp, false);
         jv.setVisible(true);
 
     } catch (JRException ex) {
+
         ex.printStackTrace();
-        JOptionPane.showMessageDialog(null, "ERROR\n" + ex.getMessage());
+
+        JOptionPane.showMessageDialog(
+                null,
+                "ERROR\n" + ex.getMessage()
+        );
     }
 }
     
@@ -425,6 +485,9 @@ void cargar_ncf() {
         jComboBox2 = new javax.swing.JComboBox<>();
         nom_cliente1 = new javax.swing.JTextField();
         Limpiar2 = new javax.swing.JButton();
+        jLabel12 = new javax.swing.JLabel();
+        rnc = new javax.swing.JTextField();
+        Limpiar3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -643,6 +706,33 @@ void cargar_ncf() {
             }
         });
 
+        jLabel12.setForeground(new java.awt.Color(0, 153, 153));
+        jLabel12.setText("RNC");
+
+        rnc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rncActionPerformed(evt);
+            }
+        });
+        rnc.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                rncKeyReleased(evt);
+            }
+        });
+
+        Limpiar3.setBackground(new java.awt.Color(0, 153, 153));
+        Limpiar3.setText("LLAMAR CAJA");
+        Limpiar3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Limpiar3MouseClicked(evt);
+            }
+        });
+        Limpiar3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Limpiar3ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -676,26 +766,33 @@ void cargar_ncf() {
                         .addGap(100, 100, 100)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 780, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
+                                .addGap(12, 12, 12)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(id_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(nom_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(18, 18, 18)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(id_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(nom_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(rnc, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(48, 48, 48)
+                                        .addComponent(nom_cliente1, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(7, 7, 7)
+                                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(48, 48, 48)
-                                .addComponent(nom_cliente1, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(7, 7, 7)
-                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addContainerGap()
+                                .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(461, 461, 461)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(Limpiar1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Limpiar2, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(Limpiar2, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Limpiar3, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(123, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(12, 12, 12)
@@ -750,14 +847,23 @@ void cargar_ncf() {
                                 .addComponent(nom_cliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(18, 18, 18)
-                                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(51, 51, 51)
+                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(19, 19, 19)
-                                .addComponent(nom_cliente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(19, 19, 19)
-                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(11, 11, 11)
+                                        .addComponent(rnc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(14, 14, 14)
+                                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(15, 15, 15)
+                                        .addComponent(nom_cliente1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
@@ -768,7 +874,9 @@ void cargar_ncf() {
                         .addGap(14, 14, 14)
                         .addComponent(Limpiar1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(Limpiar2)))
+                        .addComponent(Limpiar2)
+                        .addGap(18, 18, 18)
+                        .addComponent(Limpiar3)))
                 .addGap(84, 84, 84)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
@@ -808,7 +916,7 @@ void cargar_ncf() {
                                 .addGap(20, 20, 20)
                                 .addComponent(jLabel10))
                             .addComponent(total_general, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(93, Short.MAX_VALUE))
+                .addContainerGap(59, Short.MAX_VALUE))
         );
 
         pack();
@@ -885,6 +993,12 @@ if (cantidad.getText().equals("")){
 if(total_general.getText().equals("")){
         JOptionPane.showMessageDialog(null,"NO HA FACTURADO NADA");
         return;
+    }
+if(factura_credito.isSelected()){
+        tipo_factura="CREDITO";
+    }
+    if(factura_contado.isSelected()){
+        tipo_factura="CONTADO";
     }
     subir_num_factura();
     actualizar_inventario();
@@ -999,6 +1113,22 @@ new cliente().setVisible(true);        // TODO add your handling code here:
     ventana.setVisible(true);
     ventana.setLocationRelativeTo(null);        // TODO add your handling code here:
     }//GEN-LAST:event_Limpiar2ActionPerformed
+
+    private void rncActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rncActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rncActionPerformed
+
+    private void rncKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_rncKeyReleased
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rncKeyReleased
+
+    private void Limpiar3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Limpiar3ActionPerformed
+         // TODO add your handling code here:
+    }//GEN-LAST:event_Limpiar3ActionPerformed
+
+    private void Limpiar3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Limpiar3MouseClicked
+new cuadre_de_caja().setVisible(true);            // TODO add your handling code here:
+    }//GEN-LAST:event_Limpiar3MouseClicked
     
 
 
@@ -1015,6 +1145,7 @@ new cliente().setVisible(true);        // TODO add your handling code here:
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Limpiar1;
     private javax.swing.JButton Limpiar2;
+    private javax.swing.JButton Limpiar3;
     public static javax.swing.JTextField buscar_articulo;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JTextField cantidad;
@@ -1030,6 +1161,7 @@ new cliente().setVisible(true);        // TODO add your handling code here:
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -1042,6 +1174,7 @@ new cliente().setVisible(true);        // TODO add your handling code here:
     public static javax.swing.JTextField nom_cliente;
     public static javax.swing.JTextField nom_cliente1;
     private javax.swing.JTextField precio_venta;
+    public static javax.swing.JTextField rnc;
     private javax.swing.JTextField sub_total;
     private javax.swing.JTable tabla2;
     private javax.swing.JTextField total_general;

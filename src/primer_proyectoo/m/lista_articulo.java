@@ -24,7 +24,7 @@ public class lista_articulo {
         this.descripcion = descripcion;
         this.precio = precio;
         this.itbis = itbis;
-        this.sub_total = sub_total;
+        this.sub_total = total_total;
     }
 
     public String getcantidad() {
